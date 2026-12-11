@@ -871,56 +871,162 @@ select.input-field option { background: var(--bg2); }
 .rt-acc-pad { padding: 0 16px 16px; }
 @media (max-width: 820px) { .rt-acc-summary { margin-left: 20px; width: 100%; } }
 /* ─── Active Clients (Notion-style) ─── */
-.ac-wrap { max-width: 980px; padding: 8px 4px 48px; }
-.ac-title { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; color: var(--t1); line-height: 1.15; margin: 6px 0 6px; }
-.ac-sub { font-size: 13px; color: var(--t2); margin-bottom: 26px; }
-.ac-h2 { font-size: 18px; font-weight: 600; color: var(--t1); letter-spacing: -0.01em; }
+.ac-wrap { max-width: 1000px; padding: 8px 4px 56px; }
+.ac-title { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; color: var(--t1); line-height: 1.15; margin: 6px 0 4px; }
+.ac-h2 { font-size: 18px; font-weight: 600; color: var(--t1); letter-spacing: -0.01em; display: flex; align-items: baseline; gap: 8px; }
 .ac-section { margin-top: 30px; }
+.ac-section-first { margin-top: 22px; }
 .ac-section-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border2); margin-bottom: 10px; }
-.ac-count { font-size: 12px; color: var(--t2); }
-.ac-list { list-style: none; columns: 3 240px; column-gap: 24px; }
-.ac-list li { break-inside: avoid; }
-.ac-name { display: flex; align-items: center; gap: 8px; padding: 5px 8px; margin: 0 -8px; border-radius: 6px; color: var(--t1); text-decoration: none; font-size: 14px; line-height: 1.35; transition: background 0.12s; }
+.ac-count { font-size: 12px; font-weight: 500; color: var(--t2); }
+.ac-banner { background: var(--amberd); color: var(--amber); border-radius: 8px; padding: 10px 14px; font-size: 13px; margin: 14px 0 4px; max-width: 760px; }
+
+/* names: text, then a small chevron */
+.ac-name { display: flex; align-items: flex-start; padding: 4px 6px; margin: 0 -6px; border-radius: 6px; color: var(--t1); text-decoration: none; font-size: 14px; line-height: 1.35; transition: background 0.12s; min-width: 0; }
 .ac-name:hover { background: var(--bg3); }
-.ac-name:hover .ac-name-txt { text-decoration: underline; text-decoration-color: var(--border3); text-underline-offset: 3px; }
-.ac-doc { width: 15px; height: 15px; flex-shrink: 0; color: var(--t2); }
+.ac-name-body { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.ac-name-line { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
 .ac-name-txt { min-width: 0; }
-.ac-pill { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 500; color: var(--amber); background: var(--amberd); border-radius: 4px; padding: 1px 6px; margin-left: 6px; white-space: nowrap; line-height: 1.6; flex-shrink: 0; }
+.ac-name:hover .ac-name-txt { text-decoration: underline; text-decoration-color: var(--border3); text-underline-offset: 3px; }
+.ac-chev { width: 13px; height: 13px; flex-shrink: 0; color: var(--t3); transition: transform 0.12s, color 0.12s; }
+.ac-name:hover .ac-chev { color: var(--t2); transform: translateX(2px); }
+.ac-pill { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 500; color: var(--amber); background: var(--amberd); border-radius: 4px; padding: 1px 6px; white-space: nowrap; line-height: 1.6; flex-shrink: 0; }
+
+/* calendar */
 .ac-yearbar { display: flex; align-items: center; gap: 4px; }
 .ac-yearbtn { background: transparent; border: 1px solid var(--border2); color: var(--t2); width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-size: 14px; line-height: 1; font-family: var(--font-display); }
 .ac-yearbtn:hover { background: var(--bg3); color: var(--t1); }
 .ac-year { font-size: 14px; font-weight: 600; color: var(--t1); min-width: 52px; text-align: center; }
 .ac-months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-.ac-month { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 12px 10px; min-height: 118px; }
+.ac-month { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 12px 10px; min-height: 110px; }
 .ac-month-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 600; color: var(--t1); margin-bottom: 6px; }
 .ac-month-n { font-size: 11px; font-weight: 500; color: var(--t2); }
 .ac-month-list { list-style: none; }
-.ac-name-body { display: flex; align-items: center; flex-wrap: wrap; min-width: 0; }
-.ac-month-list .ac-name { font-size: 13px; padding: 4px 6px; margin: 0 -6px; align-items: flex-start; }
-.ac-month-list .ac-doc { margin-top: 2px; }
-.ac-month-list .ac-name-body { flex-direction: column; align-items: flex-start; gap: 3px; }
-.ac-month-list .ac-pill { margin-left: 0; }
+.ac-month-list .ac-name { font-size: 13px; }
 .ac-month-empty { font-size: 12px; color: var(--t3); padding-top: 2px; }
+
+/* status cards */
+.ac-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ac-card { aspect-ratio: 1 / 1; max-height: 300px; width: 100%; display: flex; flex-direction: column; justify-content: space-between; text-align: left; background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; cursor: pointer; color: var(--t1); font-family: var(--font-display); transition: border-color 0.15s, background 0.15s, transform 0.15s; }
+.ac-card:hover { border-color: var(--border3); transform: translateY(-1px); }
+.ac-card.open { border-color: var(--t2); background: var(--bg3); }
+.ac-card-label { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+.ac-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.ac-card-paused .ac-dot { background: var(--amber); }
+.ac-card-complete .ac-dot { background: var(--blue); }
+.ac-card-n { font-size: 64px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.ac-card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; color: var(--t2); }
+.ac-card-open { display: inline-flex; align-items: center; gap: 2px; color: var(--t2); }
+.ac-card.open .ac-card-open .ac-chev { transform: rotate(90deg); }
+
+/* status list */
+.ac-panel { margin-top: 14px; background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px 12px; }
+.ac-panel-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 1px solid var(--border2); margin-bottom: 6px; }
+.ac-rows { list-style: none; columns: 2 380px; column-gap: 28px; }
+.ac-row { break-inside: avoid; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 3px 0; border-bottom: 1px solid var(--border); }
+.ac-row .ac-name-body { flex-direction: row; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ac-move { background: transparent; border: 1px solid var(--border2); color: var(--t2); border-radius: 6px; font-size: 12px; padding: 3px 6px; font-family: var(--font-display); cursor: pointer; flex-shrink: 0; }
+.ac-move:hover { color: var(--t1); border-color: var(--border3); }
+.ac-move option, .ac-status-select option, .ac-input option { background: var(--bg2); color: var(--t1); }
+.ac-addrow { display: flex; gap: 8px; align-items: center; padding: 8px 0 10px; flex-wrap: wrap; }
+.ac-empty { font-size: 13px; color: var(--t3); padding: 6px 0; }
+
+/* buttons and inputs */
+.ac-btn { background: var(--bg3); border: 1px solid var(--border2); color: var(--t1); border-radius: 7px; padding: 6px 12px; font-size: 12.5px; font-weight: 500; font-family: var(--font-display); cursor: pointer; white-space: nowrap; }
+.ac-btn:hover { border-color: var(--border3); background: var(--bg4); }
+.ac-btn:disabled { opacity: 0.6; cursor: default; }
+.ac-btn-primary { background: var(--t1); color: var(--bg); border-color: var(--t1); font-weight: 600; }
+.ac-btn-primary:hover { background: #fff; border-color: #fff; }
+.ac-btn-ghost { background: transparent; border-color: transparent; color: var(--t2); }
+.ac-btn-ghost:hover { background: var(--bg3); color: var(--t1); border-color: transparent; }
+.ac-btn-danger { background: transparent; border-color: var(--redd); color: var(--red); }
+.ac-btn-danger:hover { background: var(--redd); border-color: var(--red); }
+.ac-input { background: var(--bg); border: 1px solid var(--border2); color: var(--t1); border-radius: 6px; padding: 6px 9px; font-size: 13px; font-family: var(--font-display); min-width: 0; }
+.ac-input:focus { outline: none; border-color: var(--t2); }
+.ac-input[type="date"] { color-scheme: dark; }
+.ac-input-wide { flex: 1 1 220px; }
+.ac-input-amt { width: 120px; }
+.ac-textarea { width: 100%; resize: vertical; line-height: 1.5; }
+.ac-check { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--t2); cursor: pointer; }
+.ac-check input, .ac-retline input { accent-color: var(--accent); }
+
+/* client page */
 .ac-crumbs { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--t2); margin-bottom: 18px; }
 .ac-crumb { color: var(--t2); text-decoration: none; padding: 2px 4px; margin-left: -4px; border-radius: 4px; }
 .ac-crumb:hover { background: var(--bg3); color: var(--t1); }
 .ac-crumb-sep { color: var(--t3); }
 .ac-crumb-cur { color: var(--t1); }
-.ac-props { margin: 18px 0 22px; max-width: 640px; }
+.ac-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; max-width: 760px; }
+.ac-head-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+.ac-props { margin: 18px 0 22px; max-width: 760px; }
 .ac-prop { display: grid; grid-template-columns: 200px 1fr; align-items: center; min-height: 36px; padding: 4px 0; }
 .ac-prop-k { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--t2); }
 .ac-prop-k svg { width: 15px; height: 15px; flex-shrink: 0; }
-.ac-prop-v { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 14px; color: var(--t1); }
+.ac-prop-v { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 14px; color: var(--t1); }
 .ac-val.ac-amt { font-variant-numeric: tabular-nums; font-weight: 500; }
 .ac-muted { color: var(--t2); }
-.ac-plus { color: var(--t3); margin: 0 4px; }
-.ac-callout { max-width: 640px; background: var(--bg3); border-radius: 8px; padding: 14px 16px; font-size: 13px; color: var(--t1); line-height: 1.55; }
+.ac-plus { color: var(--t3); margin: 0 2px; }
+.ac-status-select { background: var(--bg3); border: 1px solid var(--border2); color: var(--t1); border-radius: 6px; padding: 4px 8px; font-size: 13px; font-family: var(--font-display); cursor: pointer; }
+.ac-status-active { box-shadow: inset 3px 0 0 var(--accent); }
+.ac-status-paused { box-shadow: inset 3px 0 0 var(--amber); }
+.ac-status-complete { box-shadow: inset 3px 0 0 var(--blue); }
+.ac-callout { max-width: 760px; background: var(--bg3); border-radius: 8px; padding: 14px 16px; font-size: 13px; color: var(--t1); line-height: 1.55; }
 .ac-callout-h { font-size: 12px; font-weight: 600; color: var(--amber); margin-bottom: 6px; }
 .ac-note-row { display: grid; grid-template-columns: 80px 1fr; gap: 8px; padding: 3px 0; }
+.ac-note-plain { grid-template-columns: 1fr; }
 .ac-note-k { color: var(--t2); }
-.ac-foot { margin-top: 18px; font-size: 11.5px; color: var(--t3); max-width: 640px; }
+.ac-block { max-width: 760px; margin-top: 26px; }
+.ac-block-h { font-size: 15px; font-weight: 600; color: var(--t1); padding-bottom: 6px; border-bottom: 1px solid var(--border2); margin: 26px 0 8px; display: flex; align-items: baseline; gap: 10px; }
+.ac-block > .ac-block-h { margin-top: 0; }
+.ac-item { display: flex; align-items: center; gap: 8px; padding: 6px 0; font-size: 14px; flex-wrap: wrap; }
+.ac-item svg { width: 15px; height: 15px; color: var(--t2); flex-shrink: 0; }
+.ac-item-link { color: var(--t1); text-decoration: underline; text-decoration-color: var(--border3); text-underline-offset: 3px; }
+.ac-item-link:hover { text-decoration-color: var(--t1); }
+.ac-item-link.ac-pending { opacity: 0.6; cursor: progress; }
+.ac-item-link.ac-broken { color: var(--red); text-decoration: line-through; cursor: not-allowed; }
+.ac-item-meta { font-size: 12px; color: var(--t3); }
+.ac-paytable { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.ac-paytable td { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--border); color: var(--t1); }
+.ac-pt-date { width: 120px; color: var(--t2) !important; white-space: nowrap; }
+.ac-pt-amt { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ac-subnote { font-size: 12px; color: var(--t2); margin-top: 8px; line-height: 1.5; }
+.ac-notecard { padding: 8px 0; border-bottom: 1px solid var(--border); }
+.ac-notecard-meta { font-size: 11.5px; color: var(--t3); margin-bottom: 3px; }
+.ac-notecard-text { font-size: 14px; color: var(--t1); white-space: pre-wrap; line-height: 1.5; }
+.ac-foot { margin-top: 26px; font-size: 11.5px; color: var(--t3); max-width: 760px; }
+
+/* edit form */
+.ac-form { max-width: 760px; margin-top: 12px; }
+.ac-field { display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: start; padding: 6px 0; }
+.ac-label { font-size: 13px; color: var(--t2); padding-top: 7px; }
+.ac-field-v { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ac-hint { flex-basis: 100%; font-size: 12px; color: var(--t3); }
+.ac-hint-block { margin: 4px 0 8px 192px; }
+.ac-sublabel { font-size: 12.5px; color: var(--t2); margin: 14px 0 6px; }
+.ac-retlines { margin: 2px 0 6px 192px; display: flex; flex-direction: column; gap: 2px; }
+.ac-retline { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--t1); padding: 4px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+.ac-retline.ac-disabled { color: var(--t3); cursor: default; }
+.ac-rl-label { flex: 1; }
+.ac-rl-amt { font-variant-numeric: tabular-nums; }
+.ac-paylines { display: flex; flex-direction: column; gap: 6px; }
+.ac-payline { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.ac-addline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 8px 0; }
+.ac-or { font-size: 12px; color: var(--t3); }
+.ac-edititem { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 5px 0; }
+.ac-edititem svg { width: 15px; height: 15px; color: var(--t2); flex-shrink: 0; }
+.ac-noteedit { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; margin-bottom: 8px; }
+.ac-noteedit .ac-notecard-meta { grid-column: 1 / -1; margin: 0; }
+.ac-form-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--border2); }
+
 @media (max-width: 1100px) { .ac-months { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 760px) { .ac-months { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ac-prop { grid-template-columns: 150px 1fr; } }
+@media (max-width: 860px) {
+  .ac-cards { grid-template-columns: 1fr; }
+  .ac-card { aspect-ratio: auto; min-height: 150px; }
+}
+@media (max-width: 760px) {
+  .ac-months { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ac-prop, .ac-field { grid-template-columns: 1fr; }
+  .ac-retlines, .ac-hint-block { margin-left: 0; }
+}
 </style>
 </head>
 <body>
@@ -1580,17 +1686,9 @@ select.input-field option { background: var(--bg2); }
   <div class="ac-wrap">
     <div id="ac-overview">
       <h1 class="ac-title">SWH Active Clients</h1>
-      <div class="ac-sub">Click a name to open the client's page.</div>
+      <div id="ac-banner"></div>
 
-      <div class="ac-section">
-        <div class="ac-section-head">
-          <div class="ac-h2">All clients</div>
-          <div class="ac-count" id="ac-count"></div>
-        </div>
-        <ul class="ac-list" id="ac-list"></ul>
-      </div>
-
-      <div class="ac-section">
+      <div class="ac-section ac-section-first">
         <div class="ac-section-head">
           <div class="ac-h2">Coaching End Dates</div>
           <div class="ac-yearbar">
@@ -1600,6 +1698,11 @@ select.input-field option { background: var(--bg2); }
           </div>
         </div>
         <div class="ac-months" id="ac-months"></div>
+      </div>
+
+      <div class="ac-section">
+        <div class="ac-cards" id="ac-cards"></div>
+        <div class="ac-panel" id="ac-panel" style="display:none"></div>
       </div>
     </div>
     <div id="ac-client" style="display:none"></div>
@@ -7477,11 +7580,13 @@ async function saveBcEdit() {
 }
 
 // ═══════════════════════════════════════════
-// ACTIVE CLIENTS · stored client records
+// ACTIVE CLIENTS · imported client records
 // ═══════════════════════════════════════════
-// One record per client. Both views (the client page and the Coaching End
-// Dates month boxes) read the same `end` field, so correcting a date here
-// updates the page and moves the name to the right month.
+// The client list as first imported. Each entry becomes a saved row in the
+// active_clients table the first time the tab loads; after that the saved
+// row is what the dashboard shows and edits, and this list is never applied
+// again to a client that already has a row. Each saved row has one end date,
+// which both the client page and the Coaching End Dates calendar read.
 //
 // Source: Grok's doc "SWH Client Programme End Dates, For Team Confirmation"
 // (prepared 11 Dec 2026). start = first payment for the current programme,
@@ -7636,13 +7741,101 @@ const AC_CLIENTS = [
     payNote: 'No payment found.' },
 ];
 
+// Imported detail for the first save of each client (11 Dec 2026): coaching
+// status on file, payment lines in their original currencies, the contract
+// and documents named in Grok's doc. Only used when a client has no saved
+// record yet; saved records always win, so edits made in the dashboard are
+// never overwritten.
+//   status      'active' | 'paused' | 'complete' (status on file; default active)
+//   statusNote  why the status needs review (flags it for review)
+//   lines       payments [date, currency, amount, source]; these replace the
+//               Retainers figure for the client
+//   contract    [label, link]
+//   docs        [[label, link], ...]
+const AC_PD = 'https://app.pandadoc.com/a/#/documents/';
+const AC_ENDED_Q = 'End date has passed. Still active, or coaching complete?';
+const AC_SEED_EXTRA = {
+  'vadym-rakhlis': { statusNote: 'The Fulfilment sheet says Active, but no 2026 payment was found. Is he still a client?',
+    docs: [['Fathom call, 28 Aug 2026', 'https://fathom.video/calls/803226852']] },
+  'ross-cheung': { status: 'paused', lines: [['2026-04-16', 'GBP', 2000, 'Whop']] },
+  'chad-carpenter': { statusNote: 'End date has passed and the $9k balance is unpaid. Is coaching still running?',
+    lines: [['2026-06-04', 'USD', 1000, 'Whop deposit']] },
+  'marwa-el-dardiry': { statusNote: 'End date has passed, but an extension was discussed. Still active?',
+    lines: [['2026-06-22', 'CAD', 3541.66, 'Whop'], ['2026-07-24', 'USD', 2500, 'Whop'], ['2026-08-28', 'USD', 2500, 'Whop'],
+            ['2026-10-04', 'USD', 1500, 'Whop'], ['2026-11-09', 'USD', 500, 'Whop, possibly the extension'], ['2026-11-09', 'USD', 1000, 'Whop']],
+    contract: ['Agreement (signed)', AC_PD + 'SKw58HaXsHsMvKujRDr5nJ'] },
+  'andrew-lindsey': { status: 'paused' },
+  'julio-blanco': { status: 'paused' },
+  'justin-newsom': { statusNote: 'Pause pending. Should he move to Paused?' },
+  'dastan-narmatov': { status: 'paused' },
+  'brendan-walkin': { statusNote: 'Pause pending. Should he move to Paused?',
+    lines: [['2026-09-04', 'GBP', 400, 'Whop deposit'], ['2026-10-09', 'GBP', 2100, 'Whop']],
+    contract: ['Agreement (sent, not signed)', AC_PD + 'fJo9opUaBUN3BWDMnkioz7'] },
+  'ella-heink': { status: 'paused', lines: [['2026-09-11', 'USD', 2000, 'Whop'], ['2026-10-18', 'USD', 997, 'Whop']] },
+  'jonathan-breeden': { lines: [['2026-09-21', 'USD', 1000, 'Whop'], ['2026-10-21', 'USD', 2000, 'Whop'], ['2026-11-17', 'USD', 1000, 'Whop'], ['2026-11-25', 'USD', 2000, 'Whop']],
+    docs: [['Fathom call, 26 Aug 2026', 'https://fathom.video/calls/800051201']] },
+  'kennedy-davis': { lines: [['2026-10-04', 'USD', 5000, 'Payout Tracker']],
+    docs: [['Fathom call, 2 Oct 2026', 'https://fathom.video/calls/847538880']] },
+  'loren-haase': { statusNote: 'Pause pending. Should she move to Paused?',
+    contract: ['Agreement (signed)', AC_PD + '44cjJTujELvVhf2BgE5ZGN'] },
+  'karnina-deane': { statusNote: 'Grok\'s doc lists her as On hold, but Retainers shows her as active. Which is right?',
+    contract: ['Agreement (signed)', AC_PD + 'N3fGPNoschGhduSAWxzHEa'] },
+  'enas-a-karim': { lines: [['2026-10-26', 'AED', 21900, 'Bank transfer (Wio)'], ['2026-12-07', 'USD', 2000, 'Marked paid in Retainers; currency not recorded']],
+    contract: ['Agreement (signed)', AC_PD + 'JNA4oBHaSWgTubcyigJoJg'] },
+  'umar-abdul-karim': { lines: [['2026-11-13', 'AED', 7000, 'Bank transfer (Wio)'], ['2026-11-19', 'USD', 400, 'Whop']],
+    contract: ['Agreement (signed 12 Nov 2026)', AC_PD + '4Q5nCkn2nqG2E2cs6xAM9m'] },
+  'sheila-keilty': { lines: [['2026-11-20', 'USD', 200, 'Whop']] },
+  'candice-tchomba': { contract: ['Agreement (sent, not signed)', AC_PD + 'yGjTLwMsRJS47XrapjxQiQ'] },
+  'mateen-ahmad-dma-academy': { lines: [['2026-12-09', 'GBP', 3000, 'Whop (Amex)']] },
+  'usaid-ali-lead-legacy': { lines: [['2026-12-09', 'GBP', 750, 'Whop']],
+    docs: [['Fathom call, 10 Dec 2026', 'https://fathom.video/calls/932543808']] },
+  'leon-vartanian': { lines: [['2026-12-09', 'USD', 2500, 'Whop (Splitit)']] },
+  'ryan-pruett': { statusNote: AC_ENDED_Q },
+  'jack-jaquece-burks': { statusNote: AC_ENDED_Q, lines: [['2026-08-10', 'USD', 3000, 'Whop'], ['2026-11-05', 'USD', 1500, 'Whop']] },
+  'zaynab-abbour': { statusNote: AC_ENDED_Q },
+  'adam-kelada': { statusNote: AC_ENDED_Q },
+  'joy-willis': { statusNote: AC_ENDED_Q },
+  'aj-aldemaro-vasquez': { contract: ['Agreement (signed)', AC_PD + 'SDPvRcHMoP8MFHKHGtM8HG'] },
+  'lekita-range': { contract: ['Agreement (signed)', AC_PD + 'omvdDHZxyYTrwzfABcXEC2'] },
+  'giancarlo-canas': { contract: ['Agreement (signed)', AC_PD + 'QrY5ZJ7qxUqoFg33z86CyA'] },
+  'andre-barrett': { lines: [['2026-11-21', 'GBP', 2550, 'Whop, paid on signing']],
+    contract: ['Agreement (viewed, not signed)', AC_PD + '4aKR9HG7GojdpmeEBkhX3D'] },
+  'paris-gilder': { contract: ['Agreement (sent, not signed)', AC_PD + 'nsrndxCQCGv6zd43s8rT8H'] },
+  'chaim-glass': { lines: [['2026-12-03', 'GBP', 1400, 'Whop'], ['2026-12-04', 'GBP', 2600, 'Whop']],
+    contract: ['Agreement, final (viewed, not signed)', AC_PD + 'kruKVKjSg7SpBksr373ZcG'] },
+  'jessica-moody': { lines: [['2026-05-26', 'USD', 4000, 'Whop'], ['2026-06-22', 'USD', 2600, 'Whop'], ['2026-08-01', 'USD', 2600, 'Whop'], ['2026-08-28', 'USD', 2600, 'Whop']] },
+  'rod-kuchta': { lines: [['2026-05-28', 'USD', 5360.70, 'Whop, USD value'], ['2026-06-05', 'USD', 1343.80, 'Whop, USD value']] },
+  'roxana-montalvan': { lines: [['2026-06-09', 'USD', 9400, 'Whop'], ['2026-06-09', 'USD', 600, 'Whop']] },
+  'daniel-vega': { lines: [['2026-07-23', 'USD', 7000, 'Whop']] },
+  'morgan-rappaport': { lines: [['2026-11-30', 'USD', 200, 'Whop']] },
+  'redha-benomar': { lines: [['2026-12-02', 'CAD', 285, 'Whop']] },
+  'james-karoki': { lines: [['2026-11-13', 'USD', 100, 'Per Grok\'s doc']] },
+};
+
 // ═══════════════════════════════════════════
-// ACTIVE CLIENTS · tab, month view, client pages
+// ACTIVE CLIENTS · calendar, status cards, client pages, editing
 // ═══════════════════════════════════════════
-// Routes: #active-clients (overview) and #active-clients/<slug> (client page)
+// Routes: #active-clients (overview) and #active-clients/<id> (client page).
+// Shared data lives in Supabase: table active_clients (one row per client),
+// table active_client_changes (log of every saved change) and the private
+// storage bucket active-client-files (uploaded documents and contracts).
+// The imported records above only fill in clients that have no saved row,
+// so edits made here are never overwritten by an import or a sync.
 const AC_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 const AC_CUR = { USD: '$', GBP: '£', CAD: 'CA$', AED: 'AED ', EUR: '€' };
+const AC_CURS = ['USD', 'GBP', 'EUR', 'CAD', 'AED'];
+const AC_STATUS = { active: 'Active Clients', paused: 'Paused', complete: 'Coaching Complete' };
+const AC_STATUS_ONE = { active: 'Active', paused: 'Paused', complete: 'Coaching complete' };
+const AC_BUCKET = 'active-client-files';
+const AC_IMPORTED = '2026-12-11';
 let AC_YEAR = new Date().getFullYear();
+let AC_RECS = [];          // saved client records
+let AC_META = {};          // id → updated_at of the saved row (guards against overwriting someone else's save)
+let AC_DB = 'loading';     // 'loading' | 'ok' | 'off'
+let AC_OPEN = null;        // which status list is open under the cards
+let AC_EDIT = null;        // draft record while a client page is in edit mode
+let AC_ADDING = false;     // new-client form open in the list
+let AC_PICK_TARGET = null; // 'contract' | 'doc' for the file picker
 
 function acSlug(name) {
   return String(name).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
@@ -7653,9 +7846,11 @@ AC_CLIENTS.forEach(c => { c.id = acSlug(c.name); });
 function acEsc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
 }
+function acUid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function acClone(o) { return JSON.parse(JSON.stringify(o)); }
 function acFmtDate(iso) {
   if (!iso) return '';
-  const [y, m, d] = iso.split('-').map(Number);
+  const [y, m, d] = String(iso).slice(0, 10).split('-').map(Number);
   return d + ' ' + AC_MONTHS[m - 1].slice(0, 3) + ' ' + y;
 }
 function acMoney(cur, amt) {
@@ -7664,121 +7859,504 @@ function acMoney(cur, amt) {
   const txt = n.toLocaleString('en-GB', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 });
   return (AC_CUR[cur] || (cur + ' ')) + txt;
 }
-function acSorted() {
-  return AC_CLIENTS.slice().sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+function acSafeUrl(u) {
+  const s = String(u || '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(s)) return '';      // no javascript:, data: and the like
+  return 'https://' + s;
 }
-function acFind(id) { return AC_CLIENTS.find(c => c.id === id) || null; }
+function acHost(u) { try { return new URL(acSafeUrl(u)).hostname.replace(/^www\./, ''); } catch (e) { return 'Link'; } }
 
-// Amount paid toward the current programme, grouped by original currency.
-// Returns { parts: [[cur, amt], ...], live: bool }
-function acPaidFor(c) {
-  if (c.paid) return { parts: c.paid, live: false };
-  const rows = (typeof RETAINER_SUMMARY !== 'undefined' && RETAINER_SUMMARY) ? RETAINER_SUMMARY : [];
-  const r = c.ret ? rows.find(x => (x.name || '').trim().toLowerCase() === c.ret.toLowerCase()) : null;
-  if (r) return { parts: [['USD', parseFloat(r.total_paid) || 0]], live: true };
-  if (c.snap != null) return { parts: [['USD', c.snap]], live: false };
-  return { parts: [], live: false };
+// ── Imported record → saved record shape ──
+function acSeedRecord(c) {
+  const x = AC_SEED_EXTRA[c.id] || {};
+  const lines = [];
+  if (c.dateNote) lines.push('Dates: ' + c.dateNote);
+  if (c.payNote) lines.push('Payments: ' + c.payNote);
+  if (x.statusNote) lines.push('Status: ' + x.statusNote);
+  const link = pair => ({ id: acUid(), kind: 'link', label: pair[0], url: pair[1], at: AC_IMPORTED });
+  return {
+    id: c.id, name: c.name, status: x.status || 'active',
+    start: c.start || null, end: c.end || null,
+    flags: { dates: !!c.prov, status: !!(x.statusNote || c.src === 'n'), payments: !!c.payFlag },
+    toConfirm: lines.join('\n'),
+    notes: [],
+    docs: (x.docs || []).map(link),
+    contract: x.contract ? link(x.contract) : null,
+    pay: {
+      retId: null, retName: c.ret || null,
+      useRet: !c.paid,                    // totals without a verified override come from Retainers
+      excluded: [],
+      manual: (x.lines || []).map(l => ({ id: acUid(), date: l[0], cur: l[1], amt: l[2], note: l[3] })),
+    },
+    src: c.src, imported: AC_IMPORTED, removed: false,
+  };
+}
+function acBlankRecord(name, status) {
+  return {
+    id: acSlug(name) + '-' + Math.random().toString(36).slice(2, 6), name: name, status: status || 'active',
+    start: null, end: null, flags: { dates: false, status: false, payments: false }, toConfirm: '',
+    notes: [], docs: [], contract: null,
+    pay: { retId: null, retName: null, useRet: false, excluded: [], manual: [] },
+    src: 'new', created: new Date().toISOString(), removed: false,
+  };
+}
+function acNormalise(r) {
+  r.flags = Object.assign({ dates: false, status: false, payments: false }, r.flags || {});
+  r.pay = Object.assign({ retId: null, retName: null, useRet: false, excluded: [], manual: [] }, r.pay || {});
+  r.notes = r.notes || []; r.docs = r.docs || []; r.toConfirm = r.toConfirm || '';
+  if (!AC_STATUS[r.status]) r.status = 'active';
+  return r;
 }
 
+// ── Supabase: table rows and file storage ──
+function acHeaders(extra) {
+  return Object.assign({ apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY }, extra || {});
+}
+async function acReq(path, opts) {
+  opts = opts || {};
+  const res = await fetch(SUPABASE_URL + path, {
+    method: opts.method || 'GET',
+    headers: acHeaders(Object.assign(opts.body ? { 'Content-Type': 'application/json' } : {}, opts.headers || {})),
+    body: opts.body,
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(res.status + ' ' + text.slice(0, 200));
+  return text ? JSON.parse(text) : null;
+}
+function acRowToRec(row) {
+  const r = Object.assign({}, row.data || {});
+  r.id = row.id; r.name = row.name; r.status = row.status;
+  r.start = row.start_date || null; r.end = row.end_date || null;
+  return acNormalise(r);
+}
+function acRecToRow(rec, stamp) {
+  return { id: rec.id, name: rec.name, status: rec.status, start_date: rec.start || null, end_date: rec.end || null, data: acClone(rec), updated_at: stamp };
+}
+async function acDbLoadAll() {
+  return await acReq('/rest/v1/active_clients?select=*&order=name.asc');
+}
+async function acDbInsert(recs, ignoreDuplicates) {
+  const stamp = new Date().toISOString();
+  return await acReq('/rest/v1/active_clients' + (ignoreDuplicates ? '?on_conflict=id' : ''), {
+    method: 'POST',
+    headers: { Prefer: (ignoreDuplicates ? 'resolution=ignore-duplicates,' : '') + 'return=representation' },
+    body: JSON.stringify(recs.map(r => acRecToRow(r, stamp))),
+  });
+}
+async function acDbFetchOne(id) {
+  const rows = await acReq('/rest/v1/active_clients?select=*&id=eq.' + encodeURIComponent(id));
+  return rows && rows[0] ? rows[0] : null;
+}
+// Saves only if nobody else has saved this client since it was loaded.
+async function acDbUpdate(rec, prevStamp) {
+  const row = acRecToRow(rec, new Date().toISOString());
+  delete row.id;
+  const rows = await acReq('/rest/v1/active_clients?id=eq.' + encodeURIComponent(rec.id) +
+    (prevStamp ? '&updated_at=eq.' + encodeURIComponent(prevStamp) : ''), {
+    method: 'PATCH', headers: { Prefer: 'return=representation' }, body: JSON.stringify(row),
+  });
+  return rows && rows[0] ? rows[0] : null;
+}
+function acDiff(prev, next) {
+  const out = {};
+  new Set([].concat(Object.keys(prev || {}), Object.keys(next || {}))).forEach(k => {
+    const a = prev ? prev[k] : undefined, b = next ? next[k] : undefined;
+    if (JSON.stringify(a) !== JSON.stringify(b)) out[k] = { from: a === undefined ? null : a, to: b === undefined ? null : b };
+  });
+  return out;
+}
+function acDbLog(id, changes) {
+  if (!changes || !Object.keys(changes).length) return;
+  acReq('/rest/v1/active_client_changes', { method: 'POST', headers: { Prefer: 'return=minimal' },
+    body: JSON.stringify([{ client_id: id, changes: changes }]) }).catch(e => console.warn('change log failed:', e.message));
+}
+function acStoragePath(path) { return path.split('/').map(encodeURIComponent).join('/'); }
+async function acUpload(clientId, file) {
+  const safe = (file.name || 'file').replace(/[^A-Za-z0-9._-]+/g, '_').slice(-120);
+  const path = clientId + '/' + Date.now() + '-' + safe;
+  const res = await fetch(SUPABASE_URL + '/storage/v1/object/' + AC_BUCKET + '/' + acStoragePath(path), {
+    method: 'POST', headers: acHeaders({ 'Content-Type': file.type || 'application/octet-stream', 'x-upsert': 'false' }), body: file,
+  });
+  if (!res.ok) throw new Error('Upload failed (' + res.status + ')');
+  return path;
+}
+async function acSignedUrl(path) {
+  const j = await acReq('/storage/v1/object/sign/' + AC_BUCKET + '/' + acStoragePath(path), {
+    method: 'POST', body: JSON.stringify({ expiresIn: 3600 }) });
+  const u = j && (j.signedURL || j.signedUrl);
+  if (!u) throw new Error('No signed link');
+  return SUPABASE_URL + '/storage/v1' + (u.startsWith('/') ? u : '/' + u);
+}
+
+// ── Loading ──
+async function acLoad() {
+  try {
+    let rows = await acDbLoadAll();
+    const have = new Set(rows.map(r => r.id));
+    const missing = AC_CLIENTS.filter(c => !have.has(c.id)).map(acSeedRecord);
+    if (missing.length) {
+      await acDbInsert(missing, true);   // ignore-duplicates: never replaces a saved row
+      rows = await acDbLoadAll();
+    }
+    AC_RECS = rows.map(acRowToRec);
+    AC_META = {}; rows.forEach(r => { AC_META[r.id] = r.updated_at; });
+    AC_DB = 'ok';
+  } catch (e) {
+    console.warn('Active Clients load failed:', e.message);
+    if (AC_DB !== 'ok') { AC_RECS = AC_CLIENTS.map(acSeedRecord); AC_DB = 'off'; }
+  }
+  const tab = document.getElementById('tab-active-clients');
+  if (tab && tab.classList.contains('active')) renderActiveClients();
+}
+function acAutoSync() {
+  if (!AC_EDIT && !AC_ADDING) return acLoad();
+  const tab = document.getElementById('tab-active-clients');
+  if (tab && tab.classList.contains('active')) renderActiveClients();
+}
+function acVisible() { return AC_RECS.filter(r => !r.removed); }
+function acFind(id) { return AC_RECS.find(r => r.id === id) || null; }
+function acSortByName(list) { return list.slice().sort((a, b) => String(a.name).localeCompare(String(b.name), 'en', { sensitivity: 'base' })); }
+function acReplace(rec) {
+  const i = AC_RECS.findIndex(r => r.id === rec.id);
+  if (i >= 0) AC_RECS[i] = rec; else AC_RECS.push(rec);
+}
+// Saves a whole record. `reapply` redoes the change on top of the latest
+// saved version if someone else saved in the meantime (used for moves).
+async function acPersist(next, reapply) {
+  if (AC_DB !== 'ok') throw new Error('saving is not available right now');
+  const prev = acFind(next.id);
+  let row = await acDbUpdate(next, AC_META[next.id]);
+  if (!row) {
+    const latest = await acDbFetchOne(next.id);
+    if (!latest) throw new Error('this client no longer exists');
+    const latestRec = acRowToRec(latest);
+    AC_META[next.id] = latest.updated_at;
+    acReplace(latestRec);
+    if (!reapply) { const err = new Error('conflict'); err.conflict = true; throw err; }
+    next = reapply(acClone(latestRec));
+    row = await acDbUpdate(next, latest.updated_at);
+    if (!row) throw new Error('someone else is editing this client, try again');
+  }
+  const saved = acRowToRec(row);
+  AC_META[saved.id] = row.updated_at;
+  acDbLog(saved.id, acDiff(prev, saved));
+  acReplace(saved);
+  return saved;
+}
+
+// ── Payments ──
+function acRetRows() { return (typeof RETAINER_SUMMARY !== 'undefined' && RETAINER_SUMMARY) ? RETAINER_SUMMARY : []; }
+function acRetRecord(rec) {
+  const rows = acRetRows(), p = rec.pay || {};
+  if (p.retId) return rows.find(r => r.id === p.retId) || null;
+  if (p.retName) return rows.find(r => (r.name || '').trim().toLowerCase() === p.retName.trim().toLowerCase()) || null;
+  return null;
+}
+function acRetLines(ret) {
+  if (!ret) return [];
+  const lines = [];
+  const prior = parseFloat(ret.prior_paid_amount) || 0;
+  if (prior) lines.push({ key: 'prior', label: 'Paid before instalments', date: null, amt: prior });
+  const inst = (typeof RETAINER_INSTALLMENTS !== 'undefined' && RETAINER_INSTALLMENTS) ? RETAINER_INSTALLMENTS : [];
+  inst.filter(i => i.client_id === ret.id && i.paid)
+    .sort((a, b) => (a.installment_number || 0) - (b.installment_number || 0))
+    .forEach(i => lines.push({ key: String(i.id), label: 'Instalment ' + i.installment_number, date: i.paid_date, amt: parseFloat(i.amount_usd) || 0 }));
+  return lines;
+}
+function acPaid(rec) {
+  const p = rec.pay || {};
+  const ret = acRetRecord(rec);
+  const excluded = p.excluded || [];
+  const retLines = acRetLines(ret).map(l => Object.assign({}, l, { counted: !!p.useRet && !excluded.includes(l.key) }));
+  const sums = {}, order = [];
+  const add = (cur, amt) => { if (!(cur in sums)) { sums[cur] = 0; order.push(cur); } sums[cur] += amt; };
+  const pending = !!p.useRet && !ret && !!(p.retId || p.retName) && !acRetRows().length;
+  retLines.filter(l => l.counted).forEach(l => add('USD', l.amt));
+  (p.manual || []).forEach(m => { const a = parseFloat(m.amt); if (!isNaN(a) && a) add(m.cur || 'USD', a); });
+  return { parts: order.map(c => [c, Math.round(sums[c] * 100) / 100]), ret: ret, retLines: retLines, pending: pending };
+}
+function acPaidHtml(rec) {
+  const p = acPaid(rec);
+  if (p.pending) return '<span class="ac-val ac-muted">Loading…</span>';
+  const out = p.parts.length
+    ? p.parts.map(x => '<span class="ac-val ac-amt">' + acMoney(x[0], x[1]) + '</span>').join('<span class="ac-plus">+</span>')
+    : '<span class="ac-val ac-muted">No payment found</span>';
+  return out + (rec.flags.payments || !p.parts.length ? AC_PILL : '');
+}
+
+// ── Pieces ──
 const AC_PILL = '<span class="ac-pill">Needs confirmation</span>';
-const AC_PAGE_ICON = '<svg class="ac-doc" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5z"/><path d="M9.5 1.5v3h3"/><path d="M6 8h4.5M6 10.5h4.5"/></svg>';
-
-function acClientLink(c, withPill) {
-  return '<a class="ac-name" href="#active-clients/' + c.id + '" data-ac-id="' + c.id + '">' +
-    AC_PAGE_ICON + '<span class="ac-name-body"><span class="ac-name-txt">' + acEsc(c.name) + '</span>' +
-    (withPill && c.prov ? AC_PILL : '') + '</span></a>';
+const AC_PILL_REVIEW = '<span class="ac-pill">Needs review</span>';
+const AC_CHEV = '<svg class="ac-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5L10.5 8 6 12.5"/></svg>';
+const AC_ICON = {
+  status: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6"/><path d="M5.5 8.2l1.7 1.7 3.3-3.4"/></svg>',
+  cal: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>',
+  flag: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3.5 14.5v-13M3.5 2h8.5l-2 3 2 3H3.5"/></svg>',
+  cash: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="4" width="13" height="8" rx="1.5"/><circle cx="8" cy="8" r="1.8"/></svg>',
+  file: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5z"/><path d="M9.5 1.5v3h3"/></svg>',
+  link: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.5 2.5 0 0 1 3.5 3.5L10.5 8M9 11.5l-1.2 1.2a2.5 2.5 0 0 1-3.5-3.5L5.5 8"/></svg>',
+};
+function acNameLink(r, pill) {
+  return '<a class="ac-name" href="#active-clients/' + encodeURIComponent(r.id) + '" data-ac-id="' + acEsc(r.id) + '">' +
+    '<span class="ac-name-body"><span class="ac-name-line"><span class="ac-name-txt">' + acEsc(r.name) + '</span>' + AC_CHEV + '</span>' +
+    (pill || '') + '</span></a>';
+}
+function acBanner() {
+  if (AC_DB === 'off') return '<div class="ac-banner">Saved client data could not be loaded, so this is the imported list and changes can\'t be saved right now. Refresh to try again.</div>';
+  return '';
 }
 
+// ── Overview ──
 function acRenderOverview() {
-  const list = acSorted();
-  document.getElementById('ac-count').textContent = list.length + ' clients';
-  document.getElementById('ac-list').innerHTML = list.map(c => '<li>' + acClientLink(c, false) + '</li>').join('');
+  document.getElementById('ac-banner').innerHTML = acBanner();
   acRenderMonths();
+  acRenderCards();
+  acRenderPanel();
 }
-
 function acRenderMonths() {
   document.getElementById('ac-year').textContent = AC_YEAR;
   const byMonth = AC_MONTHS.map(() => []);
-  AC_CLIENTS.forEach(c => {
-    if (!c.end) return;
-    const [y, m] = c.end.split('-').map(Number);
-    if (y === AC_YEAR) byMonth[m - 1].push(c);
+  acVisible().forEach(r => {
+    if (!r.end) return;
+    const [y, m] = r.end.split('-').map(Number);
+    if (y === AC_YEAR) byMonth[m - 1].push(r);
   });
   document.getElementById('ac-months').innerHTML = AC_MONTHS.map((label, i) => {
     const items = byMonth[i].sort((a, b) => a.end.localeCompare(b.end) || a.name.localeCompare(b.name));
     return '<div class="ac-month" data-month="' + (i + 1) + '">' +
       '<div class="ac-month-head"><span>' + label + '</span><span class="ac-month-n">' + (items.length || '') + '</span></div>' +
       (items.length
-        ? '<ul class="ac-month-list">' + items.map(c => '<li>' + acClientLink(c, true) + '</li>').join('') + '</ul>'
-        : '<div class="ac-month-empty">No end dates</div>') +
+        ? '<ul class="ac-month-list">' + items.map(r => '<li>' + acNameLink(r, r.flags.dates ? AC_PILL : '') + '</li>').join('') + '</ul>'
+        : '<div class="ac-month-empty">' + (AC_DB === 'loading' ? 'Loading…' : 'No end dates') + '</div>') +
       '</div>';
   }).join('');
 }
-
-function acShiftYear(delta) {
-  AC_YEAR += delta;
-  acRenderMonths();
+function acShiftYear(delta) { AC_YEAR += delta; acRenderMonths(); }
+function acRenderCards() {
+  const vis = acVisible();
+  document.getElementById('ac-cards').innerHTML = Object.keys(AC_STATUS).map(s => {
+    const list = vis.filter(r => r.status === s);
+    const review = list.filter(r => r.flags.status).length;
+    return '<button class="ac-card ac-card-' + s + (AC_OPEN === s ? ' open' : '') + '" data-act="openList" data-s="' + s + '" aria-expanded="' + (AC_OPEN === s) + '">' +
+      '<span class="ac-card-label"><span class="ac-dot"></span>' + AC_STATUS[s] + '</span>' +
+      '<span class="ac-card-n" data-count="' + s + '">' + (AC_DB === 'loading' ? '…' : list.length) + '</span>' +
+      '<span class="ac-card-foot"><span>' + (review ? review + ' to review' : (list.length === 1 ? '1 client' : list.length + ' clients')) + '</span>' +
+      '<span class="ac-card-open">' + (AC_OPEN === s ? 'Hide list' : 'Open list') + AC_CHEV + '</span></span>' +
+      '</button>';
+  }).join('');
+}
+function acRenderPanel() {
+  const el = document.getElementById('ac-panel');
+  if (!AC_OPEN) { el.innerHTML = ''; el.style.display = 'none'; return; }
+  el.style.display = '';
+  const list = acSortByName(acVisible().filter(r => r.status === AC_OPEN));
+  const others = Object.keys(AC_STATUS).filter(s => s !== AC_OPEN);
+  const canEdit = AC_DB === 'ok';
+  const rows = list.map(r =>
+    '<li class="ac-row">' + acNameLink(r, r.flags.status ? AC_PILL_REVIEW : '') +
+    (canEdit ? '<select class="ac-move" data-act-change="move" data-id="' + acEsc(r.id) + '" aria-label="Move ' + acEsc(r.name) + ' to">' +
+      '<option value="">Move to…</option>' + others.map(s => '<option value="' + s + '">' + AC_STATUS[s] + '</option>').join('') + '</select>' : '') +
+    '</li>').join('');
+  el.innerHTML =
+    '<div class="ac-panel-head"><div class="ac-h2">' + AC_STATUS[AC_OPEN] + ' <span class="ac-count">' + list.length + '</span></div>' +
+    (canEdit ? '<button class="ac-btn" data-act="addStart">New client</button>' : '') + '</div>' +
+    (AC_ADDING ? '<div class="ac-addrow"><input class="ac-input" id="ac-new-name" placeholder="Client name" autocomplete="off">' +
+      '<button class="ac-btn ac-btn-primary" data-act="addSave">Add to ' + AC_STATUS[AC_OPEN] + '</button><button class="ac-btn ac-btn-ghost" data-act="addCancel">Cancel</button></div>' : '') +
+    (list.length ? '<ul class="ac-rows">' + rows + '</ul>' : '<div class="ac-empty">No clients here yet.</div>');
+  if (AC_ADDING) { const i = document.getElementById('ac-new-name'); if (i) i.focus(); }
 }
 
-function acRenderClient(c) {
-  const paid = acPaidFor(c);
+// ── Client page (view) ──
+function acToConfirmHtml(text) {
+  const lines = String(text || '').split('\n').map(s => s.trim()).filter(Boolean);
+  if (!lines.length) return '';
+  return '<div class="ac-callout"><div class="ac-callout-h">To confirm</div>' + lines.map(l => {
+    const m = l.match(/^(Dates|Payments|Status|Contract|Notes?):\s*(.*)$/);
+    return m ? '<div class="ac-note-row"><span class="ac-note-k">' + acEsc(m[1]) + '</span><span>' + acEsc(m[2]) + '</span></div>'
+             : '<div class="ac-note-row ac-note-plain"><span>' + acEsc(l) + '</span></div>';
+  }).join('') + '</div>';
+}
+function acItemHtml(it) {
+  if (!it) return '';
+  const isFile = it.kind === 'file';
+  const attrs = isFile ? ' href="#" data-ac-path="' + acEsc(it.path) + '" class="ac-item-link ac-pending"'
+                       : ' href="' + acEsc(acSafeUrl(it.url)) + '" class="ac-item-link"';
+  return '<div class="ac-item">' + (isFile ? AC_ICON.file : AC_ICON.link) +
+    '<a' + attrs + ' target="_blank" rel="noopener noreferrer">' + acEsc(it.label || it.fileName || it.url || 'Untitled') + '</a>' +
+    '<span class="ac-item-meta">' + (isFile ? 'File' + (it.fileName && it.fileName !== it.label ? ' · ' + acEsc(it.fileName) : '') : acEsc(acHost(it.url))) +
+    (it.at ? ' · added ' + acFmtDate(it.at) : '') + '</span></div>';
+}
+function acSignLinks(root) {
+  root.querySelectorAll('a[data-ac-path]').forEach(a => {
+    acSignedUrl(a.dataset.acPath).then(u => { a.href = u; a.classList.remove('ac-pending'); })
+      .catch(() => { a.classList.remove('ac-pending'); a.classList.add('ac-broken'); a.title = 'Could not open this file'; });
+  });
+}
+function acRenderClient(r) {
+  const canEdit = AC_DB === 'ok';
   const dateVal = iso => iso
-    ? '<span class="ac-val">' + acFmtDate(iso) + '</span>' + (c.prov ? AC_PILL : '')
+    ? '<span class="ac-val">' + acFmtDate(iso) + '</span>' + (r.flags.dates ? AC_PILL : '')
     : '<span class="ac-val ac-muted">Not set</span>' + AC_PILL;
-  const paidVal = paid.parts.length
-    ? paid.parts.map(p => '<span class="ac-val ac-amt">' + acMoney(p[0], p[1]) + '</span>').join('<span class="ac-plus">+</span>') + (c.payFlag ? AC_PILL : '')
-    : '<span class="ac-val ac-muted">No payment found</span>' + AC_PILL;
-  const notes = [];
-  if (c.dateNote) notes.push('<div class="ac-note-row"><span class="ac-note-k">Dates</span><span>' + acEsc(c.dateNote) + '</span></div>');
-  if (c.payNote) notes.push('<div class="ac-note-row"><span class="ac-note-k">Payments</span><span>' + acEsc(c.payNote) + '</span></div>');
+  const statusVal = (canEdit
+    ? '<select class="ac-status-select ac-status-' + r.status + '" data-act-change="status" data-id="' + acEsc(r.id) + '" aria-label="Coaching status" id="ac-status-select">' +
+      Object.keys(AC_STATUS).map(s => '<option value="' + s + '"' + (s === r.status ? ' selected' : '') + '>' + AC_STATUS_ONE[s] + '</option>').join('') + '</select>'
+    : '<span class="ac-val">' + AC_STATUS_ONE[r.status] + '</span>') + (r.flags.status ? AC_PILL_REVIEW : '');
   const prop = (icon, label, val) => '<div class="ac-prop"><div class="ac-prop-k">' + icon + label + '</div><div class="ac-prop-v">' + val + '</div></div>';
-  const calIcon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>';
-  const flagIcon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3.5 14.5v-13M3.5 2h8.5l-2 3 2 3H3.5"/></svg>';
-  const cashIcon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="4" width="13" height="8" rx="1.5"/><circle cx="8" cy="8" r="1.8"/></svg>';
+  const paid = acPaid(r);
+  const payRows = [];
+  paid.retLines.filter(l => l.counted).forEach(l => payRows.push([l.date, l.label + ' (Retainers)', 'USD', l.amt]));
+  (r.pay.manual || []).forEach(m => payRows.push([m.date, m.note || 'Payment', m.cur || 'USD', m.amt]));
+  payRows.sort((a, b) => String(a[0] || '').localeCompare(String(b[0] || '')));
+  const notCounted = paid.retLines.filter(l => !l.counted).length;
+  const retName = paid.ret ? paid.ret.name : (r.pay.retName || '');
+  const payNote = [];
+  if (retName) payNote.push('Linked Retainers record: ' + acEsc(retName) + (r.pay.useRet ? '' : ' (its payments are not counted here)'));
+  if (r.pay.useRet && notCounted) payNote.push(notCounted + ' Retainers payment' + (notCounted > 1 ? 's' : '') + ' not counted toward this programme');
+  const notes = (r.notes || []).slice().sort((a, b) => String(b.at || '').localeCompare(String(a.at || '')));
+  const stamp = AC_META[r.id];
   document.getElementById('ac-client').innerHTML =
-    '<div class="ac-crumbs"><a href="#active-clients" class="ac-crumb">SWH Active Clients</a><span class="ac-crumb-sep">/</span><span class="ac-crumb-cur">' + acEsc(c.name) + '</span></div>' +
-    '<h1 class="ac-title" id="ac-client-name">' + acEsc(c.name) + '</h1>' +
+    acBanner() +
+    (r.removed ? '<div class="ac-banner">This client was removed from Active Clients.</div>' : '') +
+    '<div class="ac-crumbs"><a href="#active-clients" class="ac-crumb">SWH Active Clients</a><span class="ac-crumb-sep">/</span><span class="ac-crumb-cur">' + acEsc(r.name) + '</span></div>' +
+    '<div class="ac-head"><h1 class="ac-title" id="ac-client-name">' + acEsc(r.name) + '</h1>' +
+    (canEdit ? '<button class="ac-btn ac-btn-primary" data-act="edit" id="ac-edit-btn">Edit</button>' : '') + '</div>' +
     '<div class="ac-props">' +
-      prop(calIcon, 'Coaching start date', dateVal(c.start)) +
-      prop(flagIcon, 'Coaching end date', dateVal(c.end)) +
-      prop(cashIcon, 'Total paid to date', paidVal) +
+      prop(AC_ICON.status, 'Coaching status', statusVal) +
+      prop(AC_ICON.cal, 'Coaching start date', dateVal(r.start)) +
+      prop(AC_ICON.flag, 'Coaching end date', dateVal(r.end)) +
+      prop(AC_ICON.cash, 'Total paid to date', acPaidHtml(r)) +
     '</div>' +
-    (notes.length ? '<div class="ac-callout"><div class="ac-callout-h">To confirm</div>' + notes.join('') + '</div>' : '') +
-    '<div class="ac-foot">Dates from Grok\'s programme end-dates doc (11 Dec 2026). ' +
-      (paid.live ? 'Amount paid is live from Retainers.' : 'Amount paid checked against Retainers and Whop records on 11 Dec 2026.') + '</div>';
+    acToConfirmHtml(r.toConfirm) +
+    '<div class="ac-block" id="ac-contract"><div class="ac-block-h">Contract</div>' +
+      (r.contract ? acItemHtml(r.contract) : '<div class="ac-empty">No contract attached.</div>') + '</div>' +
+    '<div class="ac-block"><div class="ac-block-h">Payments</div>' +
+      (payRows.length ? '<table class="ac-paytable"><tbody>' + payRows.map(p =>
+        '<tr><td class="ac-pt-date">' + (p[0] ? acFmtDate(p[0]) : '<span class="ac-muted">No date</span>') + '</td><td>' + acEsc(p[1]) + '</td><td class="ac-pt-amt">' + acMoney(p[2], p[3]) + '</td></tr>').join('') +
+        '</tbody></table>' : '<div class="ac-empty">' + (paid.pending ? 'Loading…' : 'No payments counted.') + '</div>') +
+      (payNote.length ? '<div class="ac-subnote">' + payNote.join('<br>') + '</div>' : '') + '</div>' +
+    '<div class="ac-block" id="ac-notes"><div class="ac-block-h">Notes</div>' +
+      (notes.length ? notes.map(n => '<div class="ac-notecard"><div class="ac-notecard-meta">' + (n.at ? acFmtDate(n.at) : '') + '</div><div class="ac-notecard-text">' + acEsc(n.text) + '</div></div>').join('')
+        : '<div class="ac-empty">No notes yet.</div>') + '</div>' +
+    '<div class="ac-block" id="ac-docs"><div class="ac-block-h">Documents</div>' +
+      ((r.docs || []).length ? r.docs.map(acItemHtml).join('') : '<div class="ac-empty">No documents yet.</div>') + '</div>' +
+    '<div class="ac-foot">' + (r.src === 't' || r.src === 'n' ? 'Imported from Grok\'s programme end-dates doc on 11 Dec 2026. ' : '') +
+      (stamp ? 'Last saved ' + acFmtDate(stamp) + ', ' + new Date(stamp).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) + '.' : '') + '</div>';
+  acSignLinks(document.getElementById('ac-client'));
 }
 
+// ── Client page (edit) ──
+function acRenderEdit() {
+  const d = AC_EDIT;
+  const paid = acPaid(d);
+  const rets = acSortByName(acRetRows());
+  const retSel = paid.ret ? paid.ret.id : '';
+  const field = (label, inner, hint) => '<div class="ac-field"><label class="ac-label">' + label + '</label><div class="ac-field-v">' + inner + (hint ? '<div class="ac-hint">' + hint + '</div>' : '') + '</div></div>';
+  const check = (f, on, label) => '<label class="ac-check"><input type="checkbox" data-f="' + f + '"' + (on ? ' checked' : '') + '> ' + label + '</label>';
+  const totalTxt = paid.parts.length ? paid.parts.map(x => acMoney(x[0], x[1])).join(' + ') : 'Nothing counted';
+  const itemEdit = (it, kind, i) => {
+    const pre = kind === 'contract' ? 'contract' : 'doc', di = i != null ? ' data-i="' + i + '"' : '';
+    return '<div class="ac-edititem">' + (it.kind === 'file' ? AC_ICON.file : AC_ICON.link) +
+      '<input class="ac-input" data-f="' + pre + '.label"' + di + ' value="' + acEsc(it.label || '') + '" placeholder="Label">' +
+      (it.kind === 'link' ? '<input class="ac-input ac-input-wide" data-f="' + pre + '.url"' + di + ' value="' + acEsc(it.url || '') + '" placeholder="https://">'
+                          : '<span class="ac-item-meta">' + acEsc(it.fileName || 'Uploaded file') + '</span>') +
+      '<button class="ac-btn ac-btn-ghost" data-act="' + (kind === 'contract' ? 'contractRemove' : 'docRemove') + '"' + di + '>Remove</button></div>';
+  };
+  document.getElementById('ac-client').innerHTML =
+    '<div class="ac-crumbs"><a href="#active-clients" class="ac-crumb">SWH Active Clients</a><span class="ac-crumb-sep">/</span><span class="ac-crumb-cur">Editing</span></div>' +
+    '<div class="ac-head"><h1 class="ac-title">' + acEsc(d.name || 'Client') + '</h1>' +
+      '<div class="ac-head-actions"><button class="ac-btn ac-btn-ghost" data-act="cancel">Cancel</button><button class="ac-btn ac-btn-primary" data-act="save" id="ac-save-btn">Save changes</button></div></div>' +
+    '<div class="ac-form">' +
+      '<div class="ac-block-h">Details</div>' +
+      field('Client name', '<input class="ac-input ac-input-wide" data-f="name" id="ac-f-name" value="' + acEsc(d.name) + '">') +
+      field('Coaching status', '<select class="ac-input" data-f="status" id="ac-f-status">' + Object.keys(AC_STATUS).map(s => '<option value="' + s + '"' + (s === d.status ? ' selected' : '') + '>' + AC_STATUS_ONE[s] + '</option>').join('') + '</select>' +
+        check('okStatus', !d.flags.status, 'Status confirmed')) +
+      field('Coaching start date', '<input type="date" class="ac-input" data-f="start" id="ac-f-start" value="' + acEsc(d.start || '') + '">') +
+      field('Coaching end date', '<input type="date" class="ac-input" data-f="end" id="ac-f-end" value="' + acEsc(d.end || '') + '">' +
+        check('okDates', !d.flags.dates, 'Dates verified (removes "Needs confirmation")')) +
+      field('To confirm', '<textarea class="ac-input ac-textarea" rows="4" data-f="toConfirm" id="ac-f-confirm" placeholder="Anything still to check. Start a line with Dates:, Payments: or Status: to group it.">' + acEsc(d.toConfirm) + '</textarea>') +
+
+      '<div class="ac-block-h">Contract</div>' +
+      (d.contract ? itemEdit(d.contract, 'contract') :
+        '<div class="ac-addline"><button class="ac-btn" data-act="pick" data-target="contract">Upload contract file</button><span class="ac-or">or</span>' +
+        '<input class="ac-input ac-input-wide" id="ac-contract-url" placeholder="PandaDoc or other link"><input class="ac-input" id="ac-contract-label" placeholder="Label (optional)">' +
+        '<button class="ac-btn" data-act="contractLink">Add link</button></div>') +
+
+      '<div class="ac-block-h">Payments <span class="ac-count" id="ac-edit-total">Total: ' + acEsc(totalTxt) + '</span></div>' +
+      field('Linked Retainers record', '<select class="ac-input" data-f="retId" id="ac-f-ret"><option value="">Not linked</option>' +
+        rets.map(x => '<option value="' + acEsc(x.id) + '"' + (x.id === retSel ? ' selected' : '') + '>' + acEsc(x.name) + '</option>').join('') + '</select>' +
+        (paid.ret ? check('useRet', d.pay.useRet, 'Count this record\'s payments') : ''),
+        paid.ret ? 'Untick a payment if it belongs to an earlier programme or another client. This only changes the total here, not the Retainers tab.'
+                 : (d.pay.retName ? 'Previously linked to "' + acEsc(d.pay.retName) + '", which was not found in Retainers.' : '')) +
+      (paid.ret && paid.retLines.length ? '<div class="ac-retlines">' + paid.retLines.map(l =>
+        '<label class="ac-retline' + (d.pay.useRet ? '' : ' ac-disabled') + '"><input type="checkbox" data-f="retLine" data-k="' + acEsc(l.key) + '"' + (l.counted ? ' checked' : '') + (d.pay.useRet ? '' : ' disabled') + '>' +
+        '<span class="ac-rl-label">' + acEsc(l.label) + (l.date ? ' · ' + acFmtDate(l.date) : '') + '</span><span class="ac-rl-amt">' + acMoney('USD', l.amt) + '</span></label>').join('') + '</div>' :
+        (paid.ret ? '<div class="ac-hint ac-hint-block">No paid amounts in this Retainers record yet.</div>' : '')) +
+      '<div class="ac-sublabel">Other payments (bank transfers, other currencies, anything not in Retainers)</div>' +
+      '<div class="ac-paylines">' + (d.pay.manual || []).map((m, i) =>
+        '<div class="ac-payline"><input type="date" class="ac-input" data-f="pay.date" data-i="' + i + '" value="' + acEsc(m.date || '') + '">' +
+        '<select class="ac-input" data-f="pay.cur" data-i="' + i + '">' + AC_CURS.concat(AC_CURS.includes(m.cur) || !m.cur ? [] : [m.cur]).map(c => '<option' + (c === m.cur ? ' selected' : '') + '>' + c + '</option>').join('') + '</select>' +
+        '<input type="number" step="0.01" class="ac-input ac-input-amt" data-f="pay.amt" data-i="' + i + '" value="' + acEsc(m.amt) + '" placeholder="Amount">' +
+        '<input class="ac-input ac-input-wide" data-f="pay.note" data-i="' + i + '" value="' + acEsc(m.note || '') + '" placeholder="Source, e.g. Whop or bank transfer">' +
+        '<button class="ac-btn ac-btn-ghost" data-act="payRemove" data-i="' + i + '">Remove</button></div>').join('') + '</div>' +
+      '<div class="ac-addline"><button class="ac-btn" data-act="payAdd">Add payment</button>' + check('okPay', !d.flags.payments, 'Payments verified') + '</div>' +
+
+      '<div class="ac-block-h">Notes</div>' +
+      (d.notes || []).map((n, i) => '<div class="ac-noteedit"><div class="ac-notecard-meta">' + (n.at ? acFmtDate(n.at) : 'New') + '</div>' +
+        '<textarea class="ac-input ac-textarea" rows="3" data-f="note.text" data-i="' + i + '">' + acEsc(n.text) + '</textarea>' +
+        '<button class="ac-btn ac-btn-ghost" data-act="noteRemove" data-i="' + i + '">Remove</button></div>').join('') +
+      '<div class="ac-addline"><button class="ac-btn" data-act="noteAdd">Add note</button></div>' +
+
+      '<div class="ac-block-h">Documents</div>' +
+      (d.docs || []).map((it, i) => itemEdit(it, 'doc', i)).join('') +
+      '<div class="ac-addline"><button class="ac-btn" data-act="pick" data-target="doc">Upload file</button><span class="ac-or">or</span>' +
+        '<input class="ac-input ac-input-wide" id="ac-doc-url" placeholder="Google Docs, Drive or other link"><input class="ac-input" id="ac-doc-label" placeholder="Label (optional)">' +
+        '<button class="ac-btn" data-act="docLink">Add link</button></div>' +
+
+      '<input type="file" id="ac-file" style="display:none">' +
+      '<div class="ac-form-foot"><button class="ac-btn ac-btn-danger" data-act="remove" id="ac-remove-btn">Remove client</button>' +
+        '<div class="ac-head-actions"><button class="ac-btn ac-btn-ghost" data-act="cancel">Cancel</button><button class="ac-btn ac-btn-primary" data-act="save">Save changes</button></div></div>' +
+    '</div>';
+}
+function acUpdateEditTotal() {
+  const el = document.getElementById('ac-edit-total');
+  if (!el || !AC_EDIT) return;
+  const p = acPaid(AC_EDIT);
+  el.textContent = 'Total: ' + (p.parts.length ? p.parts.map(x => acMoney(x[0], x[1])).join(' + ') : 'Nothing counted');
+}
+
+// ── Routing ──
 function acRoute() {
   const h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
   const m = h.match(/^active-clients(?:\/(.+))?$/);
   return m ? { on: true, id: m[1] || null } : { on: false, id: null };
 }
-
 function renderActiveClients() {
   const tab = document.getElementById('tab-active-clients');
   if (!tab) return;
   const r = acRoute();
-  const c = r.id ? acFind(r.id) : null;
+  const rec = r.id ? acFind(r.id) : null;
   const ov = document.getElementById('ac-overview');
   const cp = document.getElementById('ac-client');
-  if (c) {
-    acRenderClient(c);
-    ov.style.display = 'none';
-    cp.style.display = '';
+  if (r.id && (rec || AC_DB === 'loading')) {
+    ov.style.display = 'none'; cp.style.display = '';
+    if (!rec) { cp.innerHTML = '<div class="ac-empty">Loading…</div>'; return; }
+    if (AC_EDIT && AC_EDIT.id === rec.id) { if (!document.getElementById('ac-save-btn')) acRenderEdit(); return; }
+    acRenderClient(rec);
   } else {
+    cp.style.display = 'none'; ov.style.display = '';
     acRenderOverview();
-    cp.style.display = 'none';
-    ov.style.display = '';
   }
 }
-
 function acNavClick(el) {
   if (location.hash !== '#active-clients') history.pushState(null, '', '#active-clients');
   switchTab('active-clients', el);
 }
-
 function acActivateFromHash() {
-  if (!acRoute().on) return;
+  const r = acRoute();
+  if (!r.on) return;
+  if (AC_EDIT && AC_EDIT.id !== r.id) AC_EDIT = null;
   const tab = document.getElementById('tab-active-clients');
   const nav = document.getElementById('nav-active-clients');
   if (tab && nav && !tab.classList.contains('active')) switchTab('active-clients', nav);
@@ -7786,6 +8364,182 @@ function acActivateFromHash() {
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', acActivateFromHash);
+
+// ── Actions ──
+async function acMove(id, status, sel) {
+  const rec = acFind(id);
+  if (!rec || !AC_STATUS[status] || rec.status === status) return;
+  if (sel) sel.disabled = true;
+  try {
+    const next = acClone(rec); next.status = status;
+    const saved = await acPersist(next, latest => { latest.status = status; return latest; });
+    showToast('Moved ' + saved.name + ' to ' + AC_STATUS[status]);
+  } catch (e) {
+    showToast('Could not move client: ' + e.message, 'error');
+  }
+  renderActiveClients();
+}
+async function acSaveEdit() {
+  const d = AC_EDIT;
+  if (!d) return;
+  d.name = String(d.name || '').trim();
+  if (!d.name) { showToast('Client name can\'t be empty', 'error'); return; }
+  if (d.start && d.end && d.end < d.start) { showToast('End date is before the start date', 'error'); return; }
+  d.notes = (d.notes || []).filter(n => String(n.text || '').trim());
+  d.pay.manual = (d.pay.manual || []).filter(m => m.amt !== '' && m.amt != null && !isNaN(parseFloat(m.amt)))
+    .map(m => Object.assign({}, m, { amt: parseFloat(m.amt) }));
+  const btns = document.querySelectorAll('[data-act="save"]');
+  btns.forEach(b => { b.disabled = true; b.textContent = 'Saving…'; });
+  try {
+    await acPersist(acClone(d));
+    AC_EDIT = null;
+    showToast('Saved');
+    renderActiveClients();
+  } catch (e) {
+    btns.forEach(b => { b.disabled = false; b.textContent = 'Save changes'; });
+    if (e.conflict) showToast('Someone else saved this client a moment ago. Check your changes, then save again.', 'error');
+    else showToast('Could not save: ' + e.message, 'error');
+  }
+}
+async function acAddClient() {
+  const input = document.getElementById('ac-new-name');
+  const name = input ? input.value.trim() : '';
+  if (!name) { showToast('Type the client\'s name first', 'error'); return; }
+  try {
+    const rows = await acDbInsert([acBlankRecord(name, AC_OPEN || 'active')], false);
+    const saved = acRowToRec(rows[0]);
+    AC_META[saved.id] = rows[0].updated_at;
+    acReplace(saved);
+    acDbLog(saved.id, { created: { from: null, to: saved.name } });
+    AC_ADDING = false;
+    AC_EDIT = acClone(saved);
+    location.hash = 'active-clients/' + encodeURIComponent(saved.id);
+  } catch (e) {
+    showToast('Could not add client: ' + e.message, 'error');
+  }
+}
+async function acFilePicked(input) {
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file || !AC_EDIT) return;
+  const target = AC_PICK_TARGET, editId = AC_EDIT.id;
+  showToast('Uploading ' + file.name + '…');
+  try {
+    const path = await acUpload(editId, file);
+    if (!AC_EDIT || AC_EDIT.id !== editId) return;
+    const item = { id: acUid(), kind: 'file', label: file.name.replace(/\.[^.]+$/, ''), fileName: file.name, path: path, size: file.size, at: new Date().toISOString() };
+    if (target === 'contract') AC_EDIT.contract = item; else AC_EDIT.docs.push(item);
+    acRenderEdit();
+    showToast('Uploaded. Save changes to keep it.');
+  } catch (e) {
+    showToast(e.message, 'error');
+  }
+}
+
+document.addEventListener('click', e => {
+  const pending = e.target.closest && e.target.closest('#tab-active-clients a.ac-pending, #tab-active-clients a.ac-broken');
+  if (pending) { e.preventDefault(); return; }
+  const btn = e.target.closest && e.target.closest('#tab-active-clients [data-act]');
+  if (!btn) return;
+  const act = btn.dataset.act, i = btn.dataset.i != null ? +btn.dataset.i : null, d = AC_EDIT;
+  switch (act) {
+    case 'openList': AC_OPEN = AC_OPEN === btn.dataset.s ? null : btn.dataset.s; AC_ADDING = false; acRenderCards(); acRenderPanel(); break;
+    case 'addStart': AC_ADDING = true; acRenderPanel(); break;
+    case 'addCancel': AC_ADDING = false; acRenderPanel(); break;
+    case 'addSave': acAddClient(); break;
+    case 'edit': { const r = acFind(acRoute().id); if (r && AC_DB === 'ok') { AC_EDIT = acClone(r); acRenderEdit(); window.scrollTo(0, 0); } break; }
+    case 'cancel': AC_EDIT = null; renderActiveClients(); break;
+    case 'save': acSaveEdit(); break;
+    case 'remove':
+      if (!d) break;
+      if (btn.dataset.armed) {
+        const next = acClone(d); next.removed = true;
+        acPersist(next).then(r => { AC_EDIT = null; showToast('Removed ' + r.name); location.hash = 'active-clients'; })
+          .catch(err => showToast('Could not remove: ' + err.message, 'error'));
+      } else {
+        btn.dataset.armed = '1'; btn.textContent = 'Click again to remove';
+        setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = 'Remove client'; } }, 4000);
+      }
+      break;
+    case 'pick': AC_PICK_TARGET = btn.dataset.target; document.getElementById('ac-file').click(); break;
+    case 'contractRemove': if (d) { d.contract = null; acRenderEdit(); } break;
+    case 'contractLink': case 'docLink': {
+      if (!d) break;
+      const pre = act === 'contractLink' ? 'contract' : 'doc';
+      const url = acSafeUrl(document.getElementById('ac-' + pre + '-url').value);
+      if (!url) { showToast('Paste a link that starts with https://', 'error'); break; }
+      const label = document.getElementById('ac-' + pre + '-label').value.trim() || (pre === 'contract' ? 'Contract' : acHost(url));
+      const item = { id: acUid(), kind: 'link', label: label, url: url, at: new Date().toISOString() };
+      if (pre === 'contract') d.contract = item; else d.docs.push(item);
+      acRenderEdit(); break;
+    }
+    case 'docRemove': if (d) { d.docs.splice(i, 1); acRenderEdit(); } break;
+    case 'payAdd': if (d) { d.pay.manual.push({ id: acUid(), date: new Date().toISOString().slice(0, 10), cur: 'USD', amt: '', note: '' }); acRenderEdit(); } break;
+    case 'payRemove': if (d) { d.pay.manual.splice(i, 1); acRenderEdit(); acUpdateEditTotal(); } break;
+    case 'noteAdd':
+      if (d) { d.notes.push({ id: acUid(), text: '', at: new Date().toISOString() }); acRenderEdit();
+        const t = document.querySelectorAll('[data-f="note.text"]'); if (t.length) t[t.length - 1].focus(); }
+      break;
+    case 'noteRemove': if (d) { d.notes.splice(i, 1); acRenderEdit(); } break;
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target && e.target.id === 'ac-new-name') acAddClient();
+});
+document.addEventListener('change', e => {
+  const el = e.target;
+  if (!el || !el.closest || !el.closest('#tab-active-clients')) return;
+  if (el.id === 'ac-file') { acFilePicked(el); return; }
+  const ch = el.dataset.actChange;
+  if (ch === 'move') { if (el.value) acMove(el.dataset.id, el.value, el); return; }
+  if (ch === 'status') { acMove(el.dataset.id, el.value, el); return; }
+  if (el.dataset.f) acField(el, true);
+});
+document.addEventListener('input', e => {
+  const el = e.target;
+  if (!el || !el.dataset || !el.dataset.f || !el.closest('#tab-active-clients')) return;
+  if (el.type === 'checkbox' || el.tagName === 'SELECT') return;
+  acField(el, false);
+});
+function acField(el, isChange) {
+  const d = AC_EDIT;
+  if (!d) return;
+  const f = el.dataset.f, i = el.dataset.i != null ? +el.dataset.i : null;
+  const v = el.type === 'checkbox' ? el.checked : el.value;
+  switch (f) {
+    case 'name': d.name = v; break;
+    case 'status': d.status = v; break;
+    case 'start': d.start = v || null; break;
+    case 'end': d.end = v || null; break;
+    case 'toConfirm': d.toConfirm = v; break;
+    case 'okDates': d.flags.dates = !v; break;
+    case 'okStatus': d.flags.status = !v; break;
+    case 'okPay': d.flags.payments = !v; break;
+    case 'useRet': d.pay.useRet = v; acRenderEdit(); break;
+    case 'retId': {
+      const ret = acRetRows().find(x => x.id === v);
+      d.pay.retId = ret ? ret.id : null; d.pay.retName = ret ? ret.name : null; d.pay.excluded = [];
+      if (ret && isChange) d.pay.useRet = true;
+      acRenderEdit(); break;
+    }
+    case 'retLine': {
+      const k = el.dataset.k, ex = d.pay.excluded || (d.pay.excluded = []);
+      const at = ex.indexOf(k);
+      if (v && at >= 0) ex.splice(at, 1);
+      if (!v && at < 0) ex.push(k);
+      acUpdateEditTotal(); break;
+    }
+    case 'pay.date': d.pay.manual[i].date = v || null; break;
+    case 'pay.cur': d.pay.manual[i].cur = v; acUpdateEditTotal(); break;
+    case 'pay.amt': d.pay.manual[i].amt = v; acUpdateEditTotal(); break;
+    case 'pay.note': d.pay.manual[i].note = v; break;
+    case 'note.text': d.notes[i].text = v; break;
+    case 'doc.label': d.docs[i].label = v; break;
+    case 'doc.url': d.docs[i].url = v; break;
+    case 'contract.label': if (d.contract) d.contract.label = v; break;
+    case 'contract.url': if (d.contract) d.contract.url = v; break;
+  }
+}
 
 // ═══════════════════════════════════════════
 // INIT
@@ -7806,6 +8560,7 @@ document.body.appendChild(toast);
 
 // Load data and render
 acActivateFromHash();
+acLoad();
 seedIfEmpty().then(() => loadAndRender().then(() => { renderDailyReport(); renderActiveClients(); }));
 
 // ── Auto-sync every 2 minutes ──────────────
@@ -7838,7 +8593,7 @@ async function autoSync() {
     if (typeof renderBookedCalls === 'function') renderBookedCalls();
     if (typeof renderHtAds === 'function') renderHtAds();
     if (typeof renderRetainers === 'function') renderRetainers();
-    if (typeof renderActiveClients === 'function') renderActiveClients();
+    if (typeof acAutoSync === 'function') acAutoSync();
     showLoading(false); // updates the "Updated: HH:MM" stamp
     console.log('Auto-sync complete at', new Date().toLocaleTimeString());
   } catch(e) {
