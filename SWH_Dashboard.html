@@ -870,6 +870,57 @@ select.input-field option { background: var(--bg2); }
 .rt-acc-inner { overflow: hidden; min-height: 0; }
 .rt-acc-pad { padding: 0 16px 16px; }
 @media (max-width: 820px) { .rt-acc-summary { margin-left: 20px; width: 100%; } }
+/* ─── Active Clients (Notion-style) ─── */
+.ac-wrap { max-width: 980px; padding: 8px 4px 48px; }
+.ac-title { font-size: 34px; font-weight: 700; letter-spacing: -0.02em; color: var(--t1); line-height: 1.15; margin: 6px 0 6px; }
+.ac-sub { font-size: 13px; color: var(--t2); margin-bottom: 26px; }
+.ac-h2 { font-size: 18px; font-weight: 600; color: var(--t1); letter-spacing: -0.01em; }
+.ac-section { margin-top: 30px; }
+.ac-section-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border2); margin-bottom: 10px; }
+.ac-count { font-size: 12px; color: var(--t2); }
+.ac-list { list-style: none; columns: 3 240px; column-gap: 24px; }
+.ac-list li { break-inside: avoid; }
+.ac-name { display: flex; align-items: center; gap: 8px; padding: 5px 8px; margin: 0 -8px; border-radius: 6px; color: var(--t1); text-decoration: none; font-size: 14px; line-height: 1.35; transition: background 0.12s; }
+.ac-name:hover { background: var(--bg3); }
+.ac-name:hover .ac-name-txt { text-decoration: underline; text-decoration-color: var(--border3); text-underline-offset: 3px; }
+.ac-doc { width: 15px; height: 15px; flex-shrink: 0; color: var(--t2); }
+.ac-name-txt { min-width: 0; }
+.ac-pill { display: inline-flex; align-items: center; font-size: 10.5px; font-weight: 500; color: var(--amber); background: var(--amberd); border-radius: 4px; padding: 1px 6px; margin-left: 6px; white-space: nowrap; line-height: 1.6; flex-shrink: 0; }
+.ac-yearbar { display: flex; align-items: center; gap: 4px; }
+.ac-yearbtn { background: transparent; border: 1px solid var(--border2); color: var(--t2); width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-size: 14px; line-height: 1; font-family: var(--font-display); }
+.ac-yearbtn:hover { background: var(--bg3); color: var(--t1); }
+.ac-year { font-size: 14px; font-weight: 600; color: var(--t1); min-width: 52px; text-align: center; }
+.ac-months { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ac-month { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; padding: 12px 12px 10px; min-height: 118px; }
+.ac-month-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 13px; font-weight: 600; color: var(--t1); margin-bottom: 6px; }
+.ac-month-n { font-size: 11px; font-weight: 500; color: var(--t2); }
+.ac-month-list { list-style: none; }
+.ac-name-body { display: flex; align-items: center; flex-wrap: wrap; min-width: 0; }
+.ac-month-list .ac-name { font-size: 13px; padding: 4px 6px; margin: 0 -6px; align-items: flex-start; }
+.ac-month-list .ac-doc { margin-top: 2px; }
+.ac-month-list .ac-name-body { flex-direction: column; align-items: flex-start; gap: 3px; }
+.ac-month-list .ac-pill { margin-left: 0; }
+.ac-month-empty { font-size: 12px; color: var(--t3); padding-top: 2px; }
+.ac-crumbs { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--t2); margin-bottom: 18px; }
+.ac-crumb { color: var(--t2); text-decoration: none; padding: 2px 4px; margin-left: -4px; border-radius: 4px; }
+.ac-crumb:hover { background: var(--bg3); color: var(--t1); }
+.ac-crumb-sep { color: var(--t3); }
+.ac-crumb-cur { color: var(--t1); }
+.ac-props { margin: 18px 0 22px; max-width: 640px; }
+.ac-prop { display: grid; grid-template-columns: 200px 1fr; align-items: center; min-height: 36px; padding: 4px 0; }
+.ac-prop-k { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--t2); }
+.ac-prop-k svg { width: 15px; height: 15px; flex-shrink: 0; }
+.ac-prop-v { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; font-size: 14px; color: var(--t1); }
+.ac-val.ac-amt { font-variant-numeric: tabular-nums; font-weight: 500; }
+.ac-muted { color: var(--t2); }
+.ac-plus { color: var(--t3); margin: 0 4px; }
+.ac-callout { max-width: 640px; background: var(--bg3); border-radius: 8px; padding: 14px 16px; font-size: 13px; color: var(--t1); line-height: 1.55; }
+.ac-callout-h { font-size: 12px; font-weight: 600; color: var(--amber); margin-bottom: 6px; }
+.ac-note-row { display: grid; grid-template-columns: 80px 1fr; gap: 8px; padding: 3px 0; }
+.ac-note-k { color: var(--t2); }
+.ac-foot { margin-top: 18px; font-size: 11.5px; color: var(--t3); max-width: 640px; }
+@media (max-width: 1100px) { .ac-months { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .ac-months { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ac-prop { grid-template-columns: 150px 1fr; } }
 </style>
 </head>
 <body>
@@ -918,6 +969,13 @@ select.input-field option { background: var(--bg2); }
       <path d="M2 5h12v8H2z"/><path d="M2 8h12"/><circle cx="5" cy="10.5" r="1"/>
     </svg>
     Retainers
+  </div>
+  <div class="nav-item" id="nav-active-clients" onclick="acNavClick(this)">
+    <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+      <circle cx="6" cy="5.5" r="2.5"/><path d="M1.5 14c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5"/>
+      <path d="M11 7.5l1.3 1.3L15 6"/>
+    </svg>
+    Active Clients
   </div>
   <div class="nav-item" onclick="switchTab('compare', this)">
     <svg class="nav-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1512,6 +1570,39 @@ select.input-field option { background: var(--bg2); }
       <div style="margin-top:8px">Trigger: <span style="color:var(--t1);font-weight:600">Contact purchases low-ticket product → fires webhook → auto-logs revenue</span></div>
       <div style="margin-top:8px">Status: <span style="color:var(--amber);font-family:var(--font-mono)">⚠ Pending connection — see Settings to configure</span></div>
     </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     TAB: ACTIVE CLIENTS
+══════════════════════════════════════ -->
+<div id="tab-active-clients" class="tab-view">
+  <div class="ac-wrap">
+    <div id="ac-overview">
+      <h1 class="ac-title">SWH Active Clients</h1>
+      <div class="ac-sub">Click a name to open the client's page.</div>
+
+      <div class="ac-section">
+        <div class="ac-section-head">
+          <div class="ac-h2">All clients</div>
+          <div class="ac-count" id="ac-count"></div>
+        </div>
+        <ul class="ac-list" id="ac-list"></ul>
+      </div>
+
+      <div class="ac-section">
+        <div class="ac-section-head">
+          <div class="ac-h2">Coaching End Dates</div>
+          <div class="ac-yearbar">
+            <button class="ac-yearbtn" id="ac-year-prev" onclick="acShiftYear(-1)" aria-label="Previous year">&#8249;</button>
+            <span class="ac-year" id="ac-year"></span>
+            <button class="ac-yearbtn" id="ac-year-next" onclick="acShiftYear(1)" aria-label="Next year">&#8250;</button>
+          </div>
+        </div>
+        <div class="ac-months" id="ac-months"></div>
+      </div>
+    </div>
+    <div id="ac-client" style="display:none"></div>
   </div>
 </div>
 
@@ -2982,6 +3073,7 @@ const PAGE_TITLES = {
   exec:      ['Executive Dashboard',   'TCC · Dec 2025 – present · USD · live data'],
   calls:     ['Call Tracking',         'Booked calls · show-ups · no-shows'],
   sales:     ['Sales & Revenue',       'HT sales · LT revenue · pipeline'],
+  'active-clients': ['Active Clients', 'Programme dates and payments to date'],
   retainers: ['Retainers',             'Auto-synced retainer tracking · isolated from Executive metrics'],
   compare:   ['Monthly Comparison',    'This month vs last month · full funnel · % change'],
   pnl:       ['Profit & Loss',         'Revenue − ad spend − salaries − commissions − overheads'],
@@ -3027,6 +3119,8 @@ function switchTab(id,el) {
   if(id==='followup')      renderFollowUpTracker();
   if(id==='booked-calls')  renderBookedCalls();
   if(id==='retainers')     renderRetainers();
+  if(id==='active-clients') renderActiveClients();
+  else if (/^#active-clients/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
   if(id==='compare')       renderComparison();
   if(id==='pnl')           renderPnl();
   if(id==='slack')      { renderSlack(computeMetrics(currentPeriod)); renderDailyReport(); }
@@ -7383,6 +7477,317 @@ async function saveBcEdit() {
 }
 
 // ═══════════════════════════════════════════
+// ACTIVE CLIENTS · stored client records
+// ═══════════════════════════════════════════
+// One record per client. Both views (the client page and the Coaching End
+// Dates month boxes) read the same `end` field, so correcting a date here
+// updates the page and moves the name to the right month.
+//
+// Source: Grok's doc "SWH Client Programme End Dates, For Team Confirmation"
+// (prepared 11 Dec 2026). start = first payment for the current programme,
+// end = start + 3 calendar months, as the doc works them out.
+//
+// Fields
+//   name   display name
+//   start  coaching start date (YYYY-MM-DD) or null
+//   end    coaching end date (YYYY-MM-DD) or null
+//   prov   true = dates are provisional, shown with "Needs confirmation"
+//   ret    matching client name in the Retainers records (retainer_summary),
+//          used to avoid duplicates and to read the live amount paid
+//   paid   verified amounts paid toward the current programme, in their
+//          original currencies, e.g. [['GBP', 4000]]. Leave null to use the
+//          live USD total from Retainers for the client named in `ret`.
+//   snap   last verified USD total for `ret` clients (shown only if the
+//          Retainers data fails to load)
+//   payFlag true = payment records disagree, shown with "Needs confirmation"
+//   dateNote / payNote  what needs confirming, shown on the client page
+//   src    't' = row in the doc's table, 'n' = named in the doc's notes
+const AC_CLIENTS = [
+  { name: 'Vadym Rakhlis', start: null, end: null, prov: true, ret: null, paid: [], src: 't',
+    dateNote: 'Not on the roster. The Fulfilment sheet says Active (started 25 Apr 2025), but there is no 2026 payment in Whop. Last coaching call was 28 Aug 2026. Is he still a client, and on which programme?',
+    payNote: 'No payment found for a current programme.' },
+  { name: 'Ross Cheung', start: '2026-04-16', end: '2026-07-16', prov: true, ret: 'Ross', paid: [['GBP', 2000]], payFlag: true, src: 't',
+    dateNote: 'Paused, with the June and July payments unpaid. Has coaching ended, or is it paused? Fulfilment sheet start: 4 Apr 2026.',
+    payNote: 'Whop shows £2,000 on 16 Apr 2026. Retainers shows $3,015.' },
+  { name: 'Chad Carpenter', start: '2026-06-04', end: '2026-09-04', prov: true, ret: 'Chad', paid: [['USD', 1000]], payFlag: true, src: 't',
+    dateNote: 'Did the programme start with the $1,000 deposit? The $9k balance is still unpaid.',
+    payNote: 'Whop shows the $1,000 deposit paid on 4 Jun 2026. Retainers marks it unpaid.' },
+  { name: 'Marwa El Dardiry', start: '2026-06-22', end: '2026-09-22', prov: true, ret: 'Marwa', paid: [['CAD', 3541.66], ['USD', 8000]], payFlag: true, src: 't',
+    dateNote: 'End date has passed, but she paid again on 9 Nov and a +$500 extension was discussed by email. Confirm the extension and the new end date.',
+    payNote: 'First payment was CA$3,541.66. The dashboard does not store the currency of her later Whop payments, so they are shown in USD. Includes $500 paid on 9 Nov, possibly for the extension. Retainers shows $10,000.' },
+  { name: 'Andrew Lindsey', start: '2026-06-24', end: '2026-09-24', prov: true, ret: 'Andrew Lindsey', paid: null, snap: 2000, src: 't',
+    dateNote: 'Paused, and the end date has passed. Has coaching ended, or is it paused?' },
+  { name: 'Julio Blanco', start: '2026-08-12', end: '2026-11-12', prov: true, ret: 'Julio', paid: null, snap: 4000, src: 't',
+    dateNote: 'On hold, and the end date has passed. Did coaching end, pause or get extended? The PandaDoc agreement expired unsigned.' },
+  { name: 'Justin Newsom', start: '2026-08-26', end: '2026-11-26', prov: true, ret: 'Justin', paid: null, snap: 1250, src: 't',
+    dateNote: 'Pause pending. Did coaching stop, and does the pause move the end date? No signed agreement found.' },
+  { name: 'Dastan Narmatov', start: '2026-08-28', end: '2026-11-28', prov: true, ret: 'Dastan', paid: null, snap: 8000, src: 't',
+    dateNote: 'Paused, and the end date has passed. Did coaching end, pause or get extended? The PandaDoc agreement expired unsigned.' },
+  { name: 'Brendan Walkin', start: '2026-09-04', end: '2026-12-04', prov: true, ret: 'Brendan', paid: [['GBP', 2500]], src: 't',
+    dateNote: 'Which date counts: the £400 deposit (4 Sep, ends 4 Dec 2026) or the agreement start (9 Oct, ends 9 Jan 2027)? The agreement was sent but not signed. Pause pending.',
+    payNote: '£400 deposit on 4 Sep and £2,100 on 9 Oct.' },
+  { name: 'Ella Heink', start: '2026-09-11', end: '2026-12-11', prov: true, ret: 'Ella', paid: [['USD', 2997]], payFlag: true, src: 't',
+    dateNote: 'Paused. Her $12k plan has 10 monthly payments running to Aug 2027: is this a longer programme? Fulfilment sheet start: 17 Sep 2026. The PandaDoc agreement expired unsigned.',
+    payNote: 'Whop shows $2,000 on 11 Sep and $997 on 18 Oct. Retainers shows $2,909.09.' },
+  { name: 'Jonathan Breeden', start: '2026-09-21', end: '2026-12-21', prov: true, ret: 'Jonathan Breeden', paid: [['USD', 6000]], payFlag: true, src: 't',
+    dateNote: 'Is this a 3-month programme? The done-for-you deal agreed on the 26 Aug call would end 26 Nov 2026. The Fulfilment sheet start (9 Mar 2025) looks wrong.',
+    payNote: 'Leaves out the separate $500 consult on 29 Jun. Retainers shows $6,500, which includes it.' },
+  { name: 'Kennedy Davis', start: '2026-10-04', end: '2027-01-04', prov: true, ret: null, paid: [['USD', 5000]], src: 't',
+    dateNote: 'Not on the roster or in Retainers. The $5k covers the first quarter of ads and done-for-you, agreed 2 Oct 2026, renewing quarterly. Confirm the payment date and whether it renews.',
+    payNote: 'Paid through the Payout Tracker, not Whop, so it is not in the dashboard payment records.' },
+  { name: 'Loren Haase', start: '2026-10-08', end: '2027-01-08', prov: true, ret: 'Loren Haase', paid: null, snap: 4000, src: 't',
+    dateNote: 'Pause pending: does it move the end date?',
+    payNote: 'Includes $1,000 paid 12 Mar 2026, credited from an earlier proposed deal. Whop shows $3,000 on 8 Oct.' },
+  { name: 'Karnina Deane', start: '2026-10-16', end: '2027-01-16', prov: true, ret: 'Karnina Deane', paid: null, snap: 2000, src: 't',
+    dateNote: 'On hold. The agreement is dated 19 Oct 2026 (ends 19 Jan 2027) but also names 26 Oct as the Effective Date. Payments run to 26 Feb 2027. Does the hold move the end date?' },
+  { name: 'Enas A. Karim', start: '2026-10-26', end: '2027-01-26', prov: true, ret: 'Enas', paid: [['AED', 21900], ['USD', 2000]], payFlag: true, src: 't',
+    dateNote: 'Matches the agreement start. Results extension: up to 3 more months (to 26 Apr 2027) if the system brings no new sales.',
+    payNote: 'AED 21,900 bank transfer (Wio) on 26 Oct. Retainers also marks a $2,000 instalment paid on 7 Dec; its currency is not recorded.' },
+  { name: 'Umar Abdul Karim', start: '2026-11-13', end: '2027-02-13', prov: true, ret: 'Umar Abdul Karim', paid: [['AED', 7000], ['USD', 400]], payFlag: true, src: 't',
+    dateNote: 'The agreement start is 11 Nov 2026 (ends 11 Feb 2027). Results extension: support continues free until he hits $100k.',
+    payNote: 'AED 7,000 bank transfer (Wio) on 13 Nov and $400 in Whop on 19 Nov. Retainers shows $5,000.' },
+  { name: 'Rupert Kay (Northern Oak)', start: '2026-11-20', end: '2027-02-20', prov: true, ret: 'Rupert Kay', paid: null, snap: 1000, src: 't',
+    dateNote: 'Deposit only. The $4,000 setup is due 1 Jan 2027, plus revenue share reviewed quarterly. Does the programme start from the deposit or the setup payment? No agreement found.' },
+  { name: 'Sheila Keilty', start: '2026-11-20', end: '2027-02-20', prov: true, ret: null, paid: [['USD', 200]], src: 't',
+    dateNote: 'Not on the roster or in Retainers. Onboarding call was 23 Nov 2026. Only $200 found: confirm her deal and start date.',
+    payNote: '$200 in Whop on 20 Nov.' },
+  { name: "Dane O'Connor", start: '2026-11-30', end: '2027-02-28', prov: true, ret: "Dane O'Connor", paid: null, snap: 1300, src: 't',
+    dateNote: 'Deposit only and financing failed. Retainers notes about $3k onboarding; the deal was $10k. Confirm the deal and start date. No agreement found.' },
+  { name: 'Candice Tchomba', start: '2026-12-08', end: '2027-03-08', prov: true, ret: 'Candice T', paid: null, snap: 1000, src: 't',
+    dateNote: 'New $9,000 deal. Early exit: if she is under $20k cash by 31 Jan 2027 and gives notice by 7 Feb, the programme ends 7 Feb 2027. The agreement was sent but not signed. Her earlier programme (from 1 May 2026) is not counted.' },
+  { name: 'Mateen Ahmad (DMA Academy)', start: '2026-12-09', end: '2027-03-09', prov: true, ret: 'Mateen (DMA Academy)', paid: [['GBP', 3000]], payFlag: true, src: 't',
+    dateNote: 'Done-for-you webinar funnel plus 3-month revenue share, not standard coaching. Onboarding was 11 Dec. The written agreement is still pending. Confirm the start and end dates.',
+    payNote: 'Paid £3,000 by Amex on 9 Dec. Retainers records it as $3,000.' },
+  { name: 'Usaid Ali (Lead Legacy)', start: '2026-12-09', end: '2027-03-09', prov: true, ret: null, paid: [['GBP', 750]], src: 't',
+    dateNote: 'Onboarding call was 10 Dec 2026. Fee, terms and length are not confirmed: is £750 a deposit or a full payment? No agreement found. Not in Retainers.',
+    payNote: '£750 in Whop on 9 Dec.' },
+  { name: 'Leon Vartanian', start: '2026-12-09', end: '2027-03-09', prov: true, ret: 'Leon', paid: [['USD', 2500]], payFlag: true, src: 't',
+    dateNote: '$2,500 came in on 9 Dec (via Splitit), the day of a call with Mehdi. Is it a new programme or part of the old one? His last programme started with $4,000 on 2 Jul 2026.',
+    payNote: 'Counts only the 9 Dec payment. His previous programme shows $10,000 paid in Retainers.' },
+  { name: 'Ryan Pruett', start: '2026-07-05', end: '2026-10-05', prov: true, ret: 'Ryan', paid: null, snap: 2050, src: 't',
+    dateNote: 'End date has passed. Has coaching finished, or what is the new date? The PandaDoc agreement expired unsigned.' },
+  { name: 'Jack (Jaquece Burks)', start: '2026-08-10', end: '2026-11-10', prov: true, ret: 'Jaquece/jack', paid: [['USD', 4500]], payFlag: true, src: 't',
+    dateNote: 'End date has passed. Has coaching finished, or what is the new date? Fulfilment sheet start: 12 Aug 2026. The PandaDoc agreement expired unsigned.',
+    payNote: 'Whop shows $3,000 on 10 Aug and $1,500 on 5 Nov. Retainers shows $7,500.' },
+  { name: 'Zaynab Abbour', start: '2026-08-26', end: '2026-11-26', prov: true, ret: 'Zaynab', paid: null, snap: 10000, src: 't',
+    dateNote: 'Not on the roster. End date has passed: has coaching finished? The Fulfilment sheet still says Active. The PandaDoc agreement expired unsigned.' },
+  { name: 'Adam Kelada', start: '2026-09-02', end: '2026-12-02', prov: true, ret: 'Adam', paid: null, snap: 4000, src: 't',
+    dateNote: 'End date has passed. Has coaching finished, or what is the new date? Programme: Master Client Acquisition. No signed agreement found.' },
+  { name: 'Joy Willis', start: '2026-09-03', end: '2026-12-03', prov: true, ret: 'Joy', paid: null, snap: 2000, src: 't',
+    dateNote: 'End date has passed. Has coaching finished, or what is the new date? No signed agreement found.' },
+  { name: 'AJ (Aldemaro Vasquez)', start: '2026-10-13', end: '2027-01-13', prov: false, ret: 'Aldemaro Vasquez (AJ)', paid: null, snap: 3000, src: 't' },
+  { name: 'Lekita Range', start: '2026-10-13', end: '2027-01-13', prov: false, ret: 'Lekita Range', paid: null, snap: 11000, src: 't' },
+  { name: 'Giancarlo Canas', start: '2026-10-21', end: '2027-01-21', prov: false, ret: 'Giancarlo Canas', paid: null, snap: 5000, src: 't' },
+  { name: 'REMI Solutions', start: '2026-10-22', end: '2027-01-22', prov: true, ret: 'REMI', paid: null, snap: 11000, payFlag: true, src: 't',
+    dateNote: 'No signed agreement found. Fulfilment sheet start: 23 Oct 2026.',
+    payNote: 'Whop shows two $5,500 payments (22 Oct and 23 Nov). The contract in Retainers is $10,000.' },
+  { name: 'Hawa Bah', start: '2026-11-04', end: '2027-02-04', prov: true, ret: 'Hawa Bah', paid: null, snap: 10000, src: 't',
+    dateNote: 'No signed agreement found. Fulfilment sheet start: 5 Nov 2026.' },
+  { name: 'Andre Barrett', start: '2026-11-21', end: '2027-02-21', prov: true, ret: 'Andre Barrett', paid: [['GBP', 2550]], src: 't',
+    dateNote: 'Matches the agreement start, but PandaDoc shows the agreement as Viewed, not signed.',
+    payNote: '£2,550 paid on signing (Whop, 21 Nov).' },
+  { name: 'Paris Gilder', start: '2026-11-22', end: '2027-02-22', prov: true, ret: 'Paris Gilder', paid: null, snap: 5500, src: 't',
+    dateNote: 'Matches the agreement start, but PandaDoc shows the agreement as Sent, not signed.' },
+  { name: 'Chaim Glass', start: '2026-12-03', end: '2027-03-03', prov: true, ret: 'Chaim Glass', paid: [['GBP', 4000]], payFlag: true, src: 't',
+    dateNote: 'Matches the agreement start, but the latest agreement is Viewed, not signed. The old contract is still open in PandaDoc.',
+    payNote: '£1,400 on 3 Dec and £2,600 on 4 Dec (Whop). Retainers records it as $4,000.' },
+  { name: 'Tyquan Burney', start: '2026-12-07', end: '2027-03-07', prov: true, ret: 'Tyquan Burney', paid: null, snap: 3333.33, src: 't',
+    dateNote: '90-day programme per his breakdown. Deal total not confirmed. No signed agreement found.' },
+
+  // ── Named in the doc's notes, outside the table: no dates given ──
+  { name: 'Haaris', start: null, end: null, prov: true, ret: null, paid: [], src: 'n',
+    dateNote: 'Listed in the doc\'s notes: the Fulfilment sheet says Active, but by the 3-month rule the programme ended months ago. Is he still current?',
+    payNote: 'No payment record matched.' },
+  { name: 'Kate', start: null, end: null, prov: true, ret: 'Kate', paid: null, snap: 10000, src: 'n',
+    dateNote: 'Listed in the doc\'s notes: the Fulfilment sheet says Active, but by the 3-month rule the programme ended months ago. Is she still current?',
+    payNote: 'Matched to "Kate" in Retainers.' },
+  { name: 'Daniel & Kevin', start: null, end: null, prov: true, ret: null, paid: [], src: 'n',
+    dateNote: 'Listed in the doc\'s notes: the Fulfilment sheet says Active, but by the 3-month rule the programme ended months ago. Are they still current?',
+    payNote: 'No payment record matched.' },
+  { name: 'Seemo', start: null, end: null, prov: true, ret: null, paid: [], src: 'n',
+    dateNote: 'Listed in the doc\'s notes: the Fulfilment sheet says Active, but by the 3-month rule the programme ended months ago. Still current?',
+    payNote: 'No payment record matched.' },
+  { name: 'Jessica Moody', start: null, end: null, prov: true, ret: null, paid: [['USD', 11800]], src: 'n',
+    dateNote: 'Listed in the doc\'s notes as "Jessica": the Fulfilment sheet says Active, but by the 3-month rule the programme ended months ago. Is she still current?',
+    payNote: 'Whop payments from May to Aug 2026. Not in Retainers.' },
+  { name: 'Rod Kuchta', start: null, end: null, prov: true, ret: null, paid: [['USD', 6704.50]], payFlag: true, src: 'n',
+    dateNote: 'Listed in the doc\'s notes as "Rod": the Fulfilment sheet says Active, but by the 3-month rule the programme ended months ago. Is he still current?',
+    payNote: 'USD value of two Whop payments (28 May and 5 Jun 2026). The original currency is not stored. Not in Retainers.' },
+  { name: 'Mikaeel Punja', start: null, end: null, prov: true, ret: 'Mikaeel', paid: null, snap: 10000, src: 'n',
+    dateNote: 'Listed in the doc\'s notes as "Mikaeel": the Fulfilment sheet says Active, but by the 3-month rule the programme ended months ago. Is he still current?' },
+  { name: 'Roxana Montalvan', start: null, end: null, prov: true, ret: null, paid: [['USD', 10000]], src: 'n',
+    dateNote: 'Listed in the doc\'s notes as "Roxana": the Fulfilment sheet says Active, but by the 3-month rule the programme ended months ago. Is she still current?',
+    payNote: 'Whop, 9 Jun 2026. Not in Retainers.' },
+  { name: 'Dennis van de Water', start: null, end: null, prov: true, ret: 'Dennis', paid: null, snap: 10000, src: 'n',
+    dateNote: 'Listed in the doc\'s notes as "Dennis": the Fulfilment sheet says Active, but by the 3-month rule the programme ended months ago. Is he still current?' },
+  { name: 'Sammy', start: null, end: null, prov: true, ret: 'Sammy', paid: null, snap: 10000, src: 'n',
+    dateNote: 'Listed in the doc\'s notes: the Fulfilment sheet says Active, but by the 3-month rule the programme ended months ago. Still current?' },
+  { name: 'Daniel Vega', start: null, end: null, prov: true, ret: null, paid: [['USD', 7000]], src: 'n',
+    dateNote: 'Listed in the doc\'s notes: the Fulfilment sheet says Active, but by the 3-month rule the programme ended months ago. Is he still current?',
+    payNote: 'Whop, 23 Jul 2026. Not in Retainers.' },
+  { name: 'Morgan Rappaport', start: null, end: null, prov: true, ret: null, paid: [['USD', 200]], src: 'n',
+    dateNote: 'Listed in the doc\'s notes: a small Whop payment ($200 on 30 Nov 2026). Not clear if it is coaching.' },
+  { name: 'Redha Benomar', start: null, end: null, prov: true, ret: null, paid: [['CAD', 285]], src: 'n',
+    dateNote: 'Listed in the doc\'s notes: a small Whop payment (CA$285 on 2 Dec 2026). Not clear if it is coaching.' },
+  { name: 'James Karoki', start: null, end: null, prov: true, ret: null, paid: [['USD', 100]], src: 'n',
+    dateNote: 'Listed in the doc\'s notes: a small Whop payment ($100 on 13 Nov 2026). Not clear if it is coaching.' },
+  { name: 'Muhammad Al qashaymi', start: null, end: null, prov: true, ret: null, paid: [], src: 'n',
+    dateNote: 'Listed in the doc\'s notes: agreement viewed on 26 Nov 2026, but no payment found.',
+    payNote: 'No payment found.' },
+];
+
+// ═══════════════════════════════════════════
+// ACTIVE CLIENTS · tab, month view, client pages
+// ═══════════════════════════════════════════
+// Routes: #active-clients (overview) and #active-clients/<slug> (client page)
+const AC_MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const AC_CUR = { USD: '$', GBP: '£', CAD: 'CA$', AED: 'AED ', EUR: '€' };
+let AC_YEAR = new Date().getFullYear();
+
+function acSlug(name) {
+  return String(name).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '')
+    .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+}
+AC_CLIENTS.forEach(c => { c.id = acSlug(c.name); });
+
+function acEsc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[ch]));
+}
+function acFmtDate(iso) {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-').map(Number);
+  return d + ' ' + AC_MONTHS[m - 1].slice(0, 3) + ' ' + y;
+}
+function acMoney(cur, amt) {
+  const n = Number(amt) || 0;
+  const whole = Math.abs(n - Math.round(n)) < 0.005;
+  const txt = n.toLocaleString('en-GB', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: whole ? 0 : 2 });
+  return (AC_CUR[cur] || (cur + ' ')) + txt;
+}
+function acSorted() {
+  return AC_CLIENTS.slice().sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+}
+function acFind(id) { return AC_CLIENTS.find(c => c.id === id) || null; }
+
+// Amount paid toward the current programme, grouped by original currency.
+// Returns { parts: [[cur, amt], ...], live: bool }
+function acPaidFor(c) {
+  if (c.paid) return { parts: c.paid, live: false };
+  const rows = (typeof RETAINER_SUMMARY !== 'undefined' && RETAINER_SUMMARY) ? RETAINER_SUMMARY : [];
+  const r = c.ret ? rows.find(x => (x.name || '').trim().toLowerCase() === c.ret.toLowerCase()) : null;
+  if (r) return { parts: [['USD', parseFloat(r.total_paid) || 0]], live: true };
+  if (c.snap != null) return { parts: [['USD', c.snap]], live: false };
+  return { parts: [], live: false };
+}
+
+const AC_PILL = '<span class="ac-pill">Needs confirmation</span>';
+const AC_PAGE_ICON = '<svg class="ac-doc" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 1.5h5.5L12.5 4.5v10h-8.5z"/><path d="M9.5 1.5v3h3"/><path d="M6 8h4.5M6 10.5h4.5"/></svg>';
+
+function acClientLink(c, withPill) {
+  return '<a class="ac-name" href="#active-clients/' + c.id + '" data-ac-id="' + c.id + '">' +
+    AC_PAGE_ICON + '<span class="ac-name-body"><span class="ac-name-txt">' + acEsc(c.name) + '</span>' +
+    (withPill && c.prov ? AC_PILL : '') + '</span></a>';
+}
+
+function acRenderOverview() {
+  const list = acSorted();
+  document.getElementById('ac-count').textContent = list.length + ' clients';
+  document.getElementById('ac-list').innerHTML = list.map(c => '<li>' + acClientLink(c, false) + '</li>').join('');
+  acRenderMonths();
+}
+
+function acRenderMonths() {
+  document.getElementById('ac-year').textContent = AC_YEAR;
+  const byMonth = AC_MONTHS.map(() => []);
+  AC_CLIENTS.forEach(c => {
+    if (!c.end) return;
+    const [y, m] = c.end.split('-').map(Number);
+    if (y === AC_YEAR) byMonth[m - 1].push(c);
+  });
+  document.getElementById('ac-months').innerHTML = AC_MONTHS.map((label, i) => {
+    const items = byMonth[i].sort((a, b) => a.end.localeCompare(b.end) || a.name.localeCompare(b.name));
+    return '<div class="ac-month" data-month="' + (i + 1) + '">' +
+      '<div class="ac-month-head"><span>' + label + '</span><span class="ac-month-n">' + (items.length || '') + '</span></div>' +
+      (items.length
+        ? '<ul class="ac-month-list">' + items.map(c => '<li>' + acClientLink(c, true) + '</li>').join('') + '</ul>'
+        : '<div class="ac-month-empty">No end dates</div>') +
+      '</div>';
+  }).join('');
+}
+
+function acShiftYear(delta) {
+  AC_YEAR += delta;
+  acRenderMonths();
+}
+
+function acRenderClient(c) {
+  const paid = acPaidFor(c);
+  const dateVal = iso => iso
+    ? '<span class="ac-val">' + acFmtDate(iso) + '</span>' + (c.prov ? AC_PILL : '')
+    : '<span class="ac-val ac-muted">Not set</span>' + AC_PILL;
+  const paidVal = paid.parts.length
+    ? paid.parts.map(p => '<span class="ac-val ac-amt">' + acMoney(p[0], p[1]) + '</span>').join('<span class="ac-plus">+</span>') + (c.payFlag ? AC_PILL : '')
+    : '<span class="ac-val ac-muted">No payment found</span>' + AC_PILL;
+  const notes = [];
+  if (c.dateNote) notes.push('<div class="ac-note-row"><span class="ac-note-k">Dates</span><span>' + acEsc(c.dateNote) + '</span></div>');
+  if (c.payNote) notes.push('<div class="ac-note-row"><span class="ac-note-k">Payments</span><span>' + acEsc(c.payNote) + '</span></div>');
+  const prop = (icon, label, val) => '<div class="ac-prop"><div class="ac-prop-k">' + icon + label + '</div><div class="ac-prop-v">' + val + '</div></div>';
+  const calIcon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg>';
+  const flagIcon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3.5 14.5v-13M3.5 2h8.5l-2 3 2 3H3.5"/></svg>';
+  const cashIcon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="1.5" y="4" width="13" height="8" rx="1.5"/><circle cx="8" cy="8" r="1.8"/></svg>';
+  document.getElementById('ac-client').innerHTML =
+    '<div class="ac-crumbs"><a href="#active-clients" class="ac-crumb">SWH Active Clients</a><span class="ac-crumb-sep">/</span><span class="ac-crumb-cur">' + acEsc(c.name) + '</span></div>' +
+    '<h1 class="ac-title" id="ac-client-name">' + acEsc(c.name) + '</h1>' +
+    '<div class="ac-props">' +
+      prop(calIcon, 'Coaching start date', dateVal(c.start)) +
+      prop(flagIcon, 'Coaching end date', dateVal(c.end)) +
+      prop(cashIcon, 'Total paid to date', paidVal) +
+    '</div>' +
+    (notes.length ? '<div class="ac-callout"><div class="ac-callout-h">To confirm</div>' + notes.join('') + '</div>' : '') +
+    '<div class="ac-foot">Dates from Grok\'s programme end-dates doc (11 Dec 2026). ' +
+      (paid.live ? 'Amount paid is live from Retainers.' : 'Amount paid checked against Retainers and Whop records on 11 Dec 2026.') + '</div>';
+}
+
+function acRoute() {
+  const h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+  const m = h.match(/^active-clients(?:\/(.+))?$/);
+  return m ? { on: true, id: m[1] || null } : { on: false, id: null };
+}
+
+function renderActiveClients() {
+  const tab = document.getElementById('tab-active-clients');
+  if (!tab) return;
+  const r = acRoute();
+  const c = r.id ? acFind(r.id) : null;
+  const ov = document.getElementById('ac-overview');
+  const cp = document.getElementById('ac-client');
+  if (c) {
+    acRenderClient(c);
+    ov.style.display = 'none';
+    cp.style.display = '';
+  } else {
+    acRenderOverview();
+    cp.style.display = 'none';
+    ov.style.display = '';
+  }
+}
+
+function acNavClick(el) {
+  if (location.hash !== '#active-clients') history.pushState(null, '', '#active-clients');
+  switchTab('active-clients', el);
+}
+
+function acActivateFromHash() {
+  if (!acRoute().on) return;
+  const tab = document.getElementById('tab-active-clients');
+  const nav = document.getElementById('nav-active-clients');
+  if (tab && nav && !tab.classList.contains('active')) switchTab('active-clients', nav);
+  else renderActiveClients();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', acActivateFromHash);
+
+// ═══════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════
 // Initialize date inputs — guard against any removed tabs so init doesn't halt.
@@ -7400,7 +7805,8 @@ toast.style.cssText = 'position:fixed;bottom:24px;right:24px;padding:10px 20px;b
 document.body.appendChild(toast);
 
 // Load data and render
-seedIfEmpty().then(() => loadAndRender().then(() => renderDailyReport()));
+acActivateFromHash();
+seedIfEmpty().then(() => loadAndRender().then(() => { renderDailyReport(); renderActiveClients(); }));
 
 // ── Auto-sync every 2 minutes ──────────────
 // Pulls fresh data from Google Sheets + Supabase silently in the background
@@ -7432,6 +7838,7 @@ async function autoSync() {
     if (typeof renderBookedCalls === 'function') renderBookedCalls();
     if (typeof renderHtAds === 'function') renderHtAds();
     if (typeof renderRetainers === 'function') renderRetainers();
+    if (typeof renderActiveClients === 'function') renderActiveClients();
     showLoading(false); // updates the "Updated: HH:MM" stamp
     console.log('Auto-sync complete at', new Date().toLocaleTimeString());
   } catch(e) {
